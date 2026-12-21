@@ -32,7 +32,7 @@ function CabanasOverview() {
       id: 'supreme-deluxe',
       name: 'Supreme Deluxe Cabana',
       subtitle: 'Ultimate Luxury',
-      image: '/images/cabanas/supreme_deluxe/mountain-breeze-galle-supreme-deluxe-cabana-smart-tv-setup.jpeg',
+      image: '/images/cabanas/supreme_deluxe/mountain-breeze-galle-supreme-deluxe-cabana-exterior.jpeg',
       description: 'The ultimate luxury experience with a deluxe king size bed and comfortable sofa bed. Accommodates up to 4 guests with premium amenities and stunning mountain views.',
       features: [
         { icon: FiCoffee, text: 'Deluxe king size bed + Sofa bed' },

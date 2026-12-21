@@ -80,7 +80,7 @@ function SupremeDeluxeCabana() {
       <section className="relative h-screen flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
           <img
-            src="/images/cabanas/supreme_deluxe/mountain-breeze-galle-supreme-deluxe-cabana-smart-tv-setup.jpeg"
+            src="/images/cabanas/supreme_deluxe/mountain-breeze-galle-supreme-deluxe-cabana-exterior.jpeg"
             alt="Mountain Breeze Galle Supreme Deluxe Cabana exterior A-frame and garden path"
             className="w-full h-full object-cover"
           />
