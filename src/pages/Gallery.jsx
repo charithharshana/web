@@ -44,8 +44,8 @@ function Gallery() {
     {
       id: 4,
       src: '/images/cabanas/supreme_deluxe/mountain-breeze-galle-supreme-deluxe-cabana-ultimate-luxury.jpeg',
-      alt: 'Romantic evening setup with lighting',
-      category: 'romantic',
+      alt: 'Mountain Breeze Galle Supreme Deluxe Cabana stairs, loft bedroom and kitchenette',
+      category: 'cabanas',
       credit: 'The Mountain Breeze Galle'
     },
     {
@@ -65,7 +65,7 @@ function Gallery() {
     {
       id: 7,
       src: '/images/cabanas/supreme_deluxe/mountain-breeze-galle-supreme-deluxe-cabana-exterior.jpeg',
-      alt: 'Guest photo of cozy interior',
+      alt: 'Mountain Breeze Galle Supreme Deluxe Cabana exterior and garden path',
       category: 'cabanas',
       credit: 'Guest photo via Google - Bunny bro'
     },

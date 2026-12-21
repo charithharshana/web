@@ -38,7 +38,7 @@ function LuxuryCabana() {
   const galleryImages = [
     {
       src: '/images/cabanas/luxury/mountain-breeze-galle-luxury-cabana-interior-beds.jpeg',
-      alt: 'Mountain Breeze Galle Luxury Cabana interior with deluxe king bed and double bed'
+      alt: 'Mountain Breeze Galle Luxury Cabana loft bed interior'
     },
     {
       src: '/images/cabanas/luxury/mountain-breeze-galle-luxury-cabana-spacious-interior.jfif',
@@ -50,7 +50,7 @@ function LuxuryCabana() {
     },
     {
       src: '/images/cabanas/luxury/mountain-breeze-galle-luxury-cabana-amenities.jpeg',
-      alt: 'Mountain Breeze Galle Luxury Cabana premium amenities and mountain views'
+      alt: 'Mountain Breeze Galle Luxury Cabana bed and in-room amenities'
     }
   ];
 
