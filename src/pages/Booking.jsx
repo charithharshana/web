@@ -140,7 +140,7 @@ Please confirm availability and provide payment instructions.`;
       <section className="relative py-20 bg-gradient-to-br from-emerald-canopy to-ocean-teal text-white">
         <div className="absolute inset-0 opacity-20">
           <img
-            src="/images/hero/booking-hero.jpg"
+            src="/images/hero/mountain-breeze-galle-booking-hero.jpg"
             alt="Book your stay"
             className="w-full h-full object-cover"
           />

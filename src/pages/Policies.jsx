@@ -256,7 +256,7 @@ function Policies() {
                 WhatsApp Us
               </a>
               <a
-                href="mailto:contact@themountainbreezegalle.com"
+                href="mailto:contact@mountainbreezegalle.com"
                 className="px-8 py-4 border-2 border-white text-white font-semibold rounded-lg hover:bg-white hover:text-emerald-canopy transition-all duration-200"
               >
                 Email Us

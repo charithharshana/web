@@ -35,8 +35,8 @@ function ContactUs() {
     setSubmitStatus(null);
 
     try {
-      // Call Netlify function for contact form submission
-      const response = await fetch('/.netlify/functions/contact', {
+      // Call Cloudflare Pages Function for contact form submission
+      const response = await fetch('/api/contact', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -79,8 +79,8 @@ function ContactUs() {
     {
       icon: FiMail,
       title: 'Email',
-      content: 'contact@themountainbreezegalle.com',
-      link: 'mailto:contact@themountainbreezegalle.com'
+      content: 'contact@mountainbreezegalle.com',
+      link: 'mailto:contact@mountainbreezegalle.com'
     },
     {
       icon: FiMapPin,
@@ -108,7 +108,7 @@ function ContactUs() {
       <section className="relative py-20 bg-gradient-to-br from-emerald-canopy to-ocean-teal text-white">
         <div className="absolute inset-0 opacity-20">
           <img
-            src="/images/hero/overview-all-landscape.jpg"
+            src="/images/hero/mountain-breeze-galle-overview-landscape.jpg"
             alt="Contact Us"
             className="w-full h-full object-cover"
           />

@@ -5,8 +5,8 @@ export const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "The Mountain Breeze Galle Cabanas",
-  "url": "https://themountainbreezegalle.com",
-  "logo": "https://themountainbreezegalle.com/images/logo/mountain-breeze-galle-cabanas-logo.png",
+  "url": "https://mountainbreezegalle.com",
+  "logo": "https://mountainbreezegalle.com/images/logo/mountain-breeze-galle-cabanas-logo.png",
   "description": "Luxury cabanas in Galle, Sri Lanka offering romantic getaways with mountain views, hot tub access, and authentic Sri Lankan hospitality.",
   "address": {
     "@type": "PostalAddress",
@@ -36,13 +36,13 @@ export const lodgingBusinessSchema = {
   "name": "The Mountain Breeze Galle Cabanas",
   "alternateName": "Mountain Breeze Galle",
   "description": "Luxury cabanas in Galle, Sri Lanka offering romantic getaways with mountain views, hot tub access, and authentic Sri Lankan hospitality.",
-  "url": "https://themountainbreezegalle.com",
+  "url": "https://mountainbreezegalle.com",
   "telephone": "+94775145131",
-  "email": "contact@themountainbreezegalle.com",
+  "email": "contact@mountainbreezegalle.com",
   "image": [
-    "https://themountainbreezegalle.com/images/hero/mountain-breeze-galle-overview-landscape.jpg",
-    "https://themountainbreezegalle.com/images/cabanas/luxury/mountain-breeze-galle-luxury-cabana-exterior.jpeg",
-    "https://themountainbreezegalle.com/images/cabanas/supreme_deluxe/mountain-breeze-galle-supreme-deluxe-cabana-exterior.jpeg"
+    "https://mountainbreezegalle.com/images/hero/mountain-breeze-galle-overview-landscape.jpg",
+    "https://mountainbreezegalle.com/images/cabanas/luxury/mountain-breeze-galle-luxury-cabana-exterior.jpeg",
+    "https://mountainbreezegalle.com/images/cabanas/supreme_deluxe/mountain-breeze-galle-supreme-deluxe-cabana-exterior.jpeg"
   ],
   "address": {
     "@type": "PostalAddress",
@@ -158,7 +158,7 @@ export const generateBreadcrumbSchema = (breadcrumbs) => ({
     "@type": "ListItem",
     "position": index + 1,
     "name": crumb.name,
-    "item": `https://themountainbreezegalle.com${crumb.url}`
+    "item": `https://mountainbreezegalle.com${crumb.url}`
   }))
 });
 
@@ -203,7 +203,7 @@ export const localBusinessSchema = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "name": "The Mountain Breeze Galle Cabanas",
-  "image": "https://themountainbreezegalle.com/images/hero/mountain-breeze-galle-overview-landscape.jpg",
+  "image": "https://mountainbreezegalle.com/images/hero/mountain-breeze-galle-overview-landscape.jpg",
   "telephone": "+94775145131",
   "address": {
     "@type": "PostalAddress",
@@ -217,7 +217,7 @@ export const localBusinessSchema = {
     "latitude": 6.0535,
     "longitude": -80.2210
   },
-  "url": "https://themountainbreezegalle.com",
+  "url": "https://mountainbreezegalle.com",
   "priceRange": "$39-$72",
   "openingHours": ["Mo-Su 00:00-23:59"]
 };
@@ -227,7 +227,7 @@ export const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "The Mountain Breeze Galle Cabanas",
-  "url": "https://themountainbreezegalle.com",
+  "url": "https://mountainbreezegalle.com",
   "description": "Luxury cabanas in Galle, Sri Lanka offering romantic getaways with mountain views, hot tub access, and authentic Sri Lankan hospitality.",
   "publisher": {
     "@type": "Organization",
@@ -235,7 +235,7 @@ export const websiteSchema = {
   },
   "potentialAction": {
     "@type": "SearchAction",
-    "target": "https://themountainbreezegalle.com/search?q={search_term_string}",
+    "target": "https://mountainbreezegalle.com/search?q={search_term_string}",
     "query-input": "required name=search_term_string"
   }
 };

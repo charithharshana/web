@@ -82,8 +82,8 @@ export const handler = async (event, context) => {
 
     // Send email using Resend
     const result = await resend.emails.send({
-      from: 'contact@themountainbreezegalle.com',
-      to: 'contact@themountainbreezegalle.com',
+      from: 'contact@mountainbreezegalle.com',
+      to: 'contact@mountainbreezegalle.com',
       subject: `New Contact Form Submission: ${formData.subject}`,
       html: emailContent,
       replyTo: formData.email

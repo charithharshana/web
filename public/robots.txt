@@ -46,7 +46,7 @@ Allow: /*.webp$
 Allow: /*.svg$
 
 # Sitemap location
-Sitemap: https://themountainbreezegalle.com/sitemap.xml
+Sitemap: https://mountainbreezegalle.com/sitemap.xml
 
 # Crawl delay (optional)
 Crawl-delay: 1

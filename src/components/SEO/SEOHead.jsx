@@ -15,7 +15,7 @@ const SEOHead = ({
   nofollow = false
 }) => {
   const location = useLocation();
-  const siteUrl = 'https://themountainbreezegalle.com';
+  const siteUrl = 'https://mountainbreezegalle.com';
   const siteName = 'The Mountain Breeze Galle Cabanas';
   const defaultImage = `${siteUrl}/images/hero/mountain-breeze-galle-overview-landscape.jpg`;
 

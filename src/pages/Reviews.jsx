@@ -126,7 +126,7 @@ function Reviews() {
       <section className="relative py-20 bg-gradient-to-br from-emerald-canopy to-ocean-teal text-white">
         <div className="absolute inset-0 opacity-20">
           <img
-            src="/images/gallery/bunny-bro-interior-1.jpg"
+            src="/images/gallery/mountain-breeze-galle-cozy-cabana-interior-guest-photo-bunny-bro.jpg"
             alt="Happy guests enjoying their stay at Mountain Breeze Galle"
             className="w-full h-full object-cover"
           />

@@ -92,7 +92,7 @@ function TermsOfConditions() {
       <section className="relative py-20 bg-gradient-to-br from-emerald-canopy to-ocean-teal text-white">
         <div className="absolute inset-0 opacity-20">
           <img
-            src="/images/hero/overview-all-landscape.jpg"
+            src="/images/hero/mountain-breeze-galle-overview-landscape.jpg"
             alt="Terms of Conditions"
             className="w-full h-full object-cover"
           />
@@ -258,7 +258,7 @@ function TermsOfConditions() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
-                href="mailto:contact@themountainbreezegalle.com"
+                href="mailto:contact@mountainbreezegalle.com"
                 className="px-8 py-4 bg-white text-emerald-canopy font-semibold rounded-lg hover:shadow-lg transform hover:scale-105 transition-all duration-200"
               >
                 Email Us

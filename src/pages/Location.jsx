@@ -119,7 +119,7 @@ function Location() {
       <section className="relative py-20 bg-gradient-to-br from-emerald-canopy to-ocean-teal text-white">
         <div className="absolute inset-0 opacity-20">
           <img
-            src="/images/hero/location-hero.jpg"
+            src="/images/hero/mountain-breeze-galle-location-hero.jpg"
             alt="Location of Mountain Breeze"
             className="w-full h-full object-cover"
           />
@@ -231,7 +231,7 @@ function Location() {
                     </div>
                     <div>
                       <h3 className="text-lg font-semibold text-night-charcoal">Email</h3>
-                      <p className="text-gray-600">contact@themountainbreezegalle.com</p>
+                      <p className="text-gray-600">contact@mountainbreezegalle.com</p>
                     </div>
                   </div>
                 </div>

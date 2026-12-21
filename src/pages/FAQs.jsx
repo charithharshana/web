@@ -267,7 +267,7 @@ function FAQs() {
               <div className="mt-8 pt-6 border-t border-gray-200">
                 <p className="text-gray-600">
                   <strong>Phone:</strong> +94 77 514 5131<br />
-                  <strong>Email:</strong> contact@themountainbreezegalle.com
+                  <strong>Email:</strong> contact@mountainbreezegalle.com
                 </p>
               </div>
             </div>

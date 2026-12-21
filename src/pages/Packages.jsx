@@ -361,7 +361,7 @@ function Packages() {
               <div>
                 <h3 className="text-xl font-semibold text-emerald-canopy mb-4">Contact & Booking</h3>
                 <ul className="space-y-2 text-gray-600">
-                  <li>• Email: contact@themountainbreezegalle.com</li>
+                  <li>• Email: contact@mountainbreezegalle.com</li>
                   <li>• WhatsApp: +94 77 514 5131</li>
                   <li>• Instant confirmation available</li>
                   <li>• Flexible payment options</li>
