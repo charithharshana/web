@@ -1,11 +1,18 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import * as FiIcons from 'react-icons/fi';
 import SafeIcon from '../common/SafeIcon';
+import SEOHead from '../components/SEO/SEOHead';
+import { getSEOConfig } from '../utils/seoConfig';
+import { cabanas, packages, calculatePackagePrice, formatPrice } from '../data/packages';
+import { useExchangeRate, formatUsdEstimate } from '../hooks/useExchangeRate';
 
 const { FiUser, FiPhone, FiMail, FiCalendar, FiUsers, FiCoffee, FiHeart, FiMessageSquare } = FiIcons;
 
 function Booking() {
+  const [searchParams] = useSearchParams();
+  const { exchangeRate, status: exchangeRateStatus } = useExchangeRate();
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -13,30 +20,38 @@ function Booking() {
     stayType: 'full-board',
     cabana: 'luxury',
     checkInDate: '',
-    checkInTime: '14:00',
+    checkInTime: '',
     checkOutDate: '',
-    checkOutTime: '10:00',
+    checkOutTime: '',
     adults: 2,
     children: 0,
+    youngChildren: 0,
     breakfast: 'english',
     addOns: [],
     petTraveling: 'no',
     specialRequests: ''
   });
 
-  const stayTypes = [
-    { id: 'full-board', name: 'Full Board', price: 72, priceLKR: 21500 },
-    { id: 'cabana-only', name: 'Cabana Only', price: 49, priceLKR: 14500 },
-    { id: 'night-out-meals', name: 'Night Out with Meals', price: 47, priceLKR: 14000 },
-    { id: 'night-out-only', name: 'Night Out Only', price: 29, priceLKR: 8500 },
-    { id: 'day-out-meals', name: 'Day Out with Meals', price: 39, priceLKR: 11500 },
-    { id: 'day-out-only', name: 'Day Out Only', price: 25, priceLKR: 7500 }
-  ];
+  useEffect(() => {
+    const packageId = searchParams.get('package');
+    const cabanaId = searchParams.get('cabana');
+    const adults = Number(searchParams.get('adults'));
+    const next = {};
 
-  const cabanas = [
-    { id: 'luxury', name: 'Luxury Cabana' },
-    { id: 'supreme-deluxe', name: 'Supreme Deluxe Cabana' }
-  ];
+    if (packages.some(pkg => pkg.id === packageId)) next.stayType = packageId;
+    if (cabanas.some(cabana => cabana.id === cabanaId)) next.cabana = cabanaId;
+    if (Number.isInteger(adults) && adults >= 1 && adults <= 4) {
+      next.adults = adults;
+      next.children = 0;
+      next.youngChildren = 0;
+    }
+
+    if (Object.keys(next).length > 0) {
+      setFormData(prev => ({ ...prev, ...next }));
+    }
+  }, [searchParams]);
+
+  const seoConfig = getSEOConfig('booking');
 
   const breakfastOptions = [
     { id: 'english', name: 'Full English/Irish' },
@@ -60,6 +75,14 @@ function Booking() {
           ? [...prev.addOns, value]
           : prev.addOns.filter(item => item !== value)
       }));
+    } else if (name === 'adults' || name === 'children' || name === 'youngChildren') {
+      setFormData(prev => {
+        const next = { ...prev, [name]: Number(value) };
+        const occupiedGuests = next.adults + next.children;
+        next.children = Math.max(0, Math.min(next.children, 4 - next.adults));
+        next.youngChildren = Math.max(0, Math.min(next.youngChildren, 4 - occupiedGuests));
+        return next;
+      });
     } else {
       setFormData(prev => ({
         ...prev,
@@ -68,56 +91,45 @@ function Booking() {
     }
   };
 
-  const calculateTotalPrice = () => {
-    const basePrice = stayTypes.find(type => type.id === formData.stayType)?.price || 0;
-    const totalGuests = parseInt(formData.adults) + parseInt(formData.children);
-    const extraGuestPrice = totalGuests > 2 ? (totalGuests - 2) * 34 : 0; // $34 per extra guest
-    return basePrice + extraGuestPrice;
+  const selectedPackage = packages.find(pkg => pkg.id === formData.stayType) || packages[0];
+  const packageTimes = {
+    'full-board': { checkIn: '', checkOut: '' },
+    'cabana-only-full-day': { checkIn: '14:00', checkOut: '10:00' },
+    'cabana-only-day-out': { checkIn: '10:00', checkOut: '16:00' },
+    'cabana-only-night-out': { checkIn: '17:00', checkOut: '09:00' },
+    'night-out-meals': { checkIn: '17:00', checkOut: '09:00' },
+    'day-out-meals': { checkIn: '10:00', checkOut: '16:00' }
   };
-
-  const calculateTotalPriceLKR = () => {
-    const basePriceLKR = stayTypes.find(type => type.id === formData.stayType)?.priceLKR || 0;
-    const totalGuests = parseInt(formData.adults) + parseInt(formData.children);
-    const extraGuestPriceLKR = totalGuests > 2 ? (totalGuests - 2) * 10000 : 0;
-    return basePriceLKR + extraGuestPriceLKR;
-  };
-
-  const formatPrice = (price) => {
-    return `$${price}`;
-  };
-
-  const formatPriceLKR = (price) => {
-    return new Intl.NumberFormat('en-LK', {
-      style: 'currency',
-      currency: 'LKR',
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0
-    }).format(price).replace('LKR', 'Rs.');
-  };
+  const selectedTimes = packageTimes[selectedPackage.id];
+  const chargeableGuests = formData.adults + formData.children;
+  const pricing = selectedPackage.prices[formData.cabana];
+  const totalPrice = calculatePackagePrice(selectedPackage, formData.cabana, chargeableGuests);
+  const extraGuests = Math.max(0, chargeableGuests - 2);
+  const usdTotal = exchangeRateStatus === 'loading'
+    ? null
+    : formatUsdEstimate(totalPrice, exchangeRate?.rate);
 
   const generateWhatsAppMessage = () => {
-    const selectedStayType = stayTypes.find(type => type.id === formData.stayType);
     const selectedCabana = cabanas.find(cabana => cabana.id === formData.cabana);
     const selectedBreakfast = breakfastOptions.find(option => option.id === formData.breakfast);
-    const totalPrice = calculateTotalPrice();
 
     const message = `Booking Request – The Mountain Breeze Galle Cabanas
 
 Name: ${formData.name}
 Contact: ${formData.email} / ${formData.phone}
 Cabana: ${selectedCabana?.name}
-Package: ${selectedStayType?.name}
-Check-in: ${formData.checkInDate}, ${formData.checkInTime}
-Check-out: ${formData.checkOutDate}, ${formData.checkOutTime}
-Guests: ${formData.adults} adults, ${formData.children} children
+Package: ${selectedPackage.name}
+Check-in: ${formData.checkInDate}, ${selectedTimes.checkIn || formData.checkInTime || 'flexible time — please confirm'}${!selectedTimes.checkIn && formData.checkInTime ? ' (flexible; please confirm)' : ''}
+Check-out: ${formData.checkOutDate}, ${selectedTimes.checkOut || formData.checkOutTime || 'flexible time — please confirm'}${!selectedTimes.checkOut && formData.checkOutTime ? ' (flexible; please confirm)' : ''}
+Guests: ${formData.adults} adults, ${formData.children} children aged 5+, ${formData.youngChildren} children under 5 sharing a bed
 Breakfast: ${selectedBreakfast?.name}
 Add-ons: ${formData.addOns.length > 0 ? formData.addOns.join(', ') : 'None'}
 Pet: ${formData.petTraveling === 'yes' ? 'Yes' : 'No'}
 Special Requests: ${formData.specialRequests || 'None'}
 
-Total Price: ${formatPrice(totalPrice)} (${formatPriceLKR(calculateTotalPriceLKR())})
+Total Price: ${formatPrice(totalPrice)}${formData.youngChildren > 0 ? ` (${formData.youngChildren} child/children under 5 sharing a bed, free subject to confirmation)` : ''}
 
-Please confirm availability and provide payment instructions.`;
+Please confirm availability, the under-5 bedding arrangement where applicable, and provide payment instructions.`;
 
     return encodeURIComponent(message);
   };
@@ -136,6 +148,14 @@ Please confirm availability and provide payment instructions.`;
       exit={{ opacity: 0 }}
       transition={{ duration: 0.5 }}
     >
+      <SEOHead
+        title={seoConfig.title}
+        description={seoConfig.description}
+        keywords={seoConfig.keywords}
+        canonicalUrl={seoConfig.canonicalUrl}
+        ogImage={seoConfig.ogImage}
+      />
+
       {/* Hero Section */}
       <section className="relative py-20 bg-gradient-to-br from-emerald-canopy to-ocean-teal text-white">
         <div className="absolute inset-0 opacity-20">
@@ -247,9 +267,9 @@ Please confirm availability and provide payment instructions.`;
                       onChange={handleInputChange}
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-canopy focus:border-emerald-canopy transition-colors"
                     >
-                      {stayTypes.map(type => (
-                        <option key={type.id} value={type.id}>
-                          {type.name} - {formatPrice(type.price)} ({formatPriceLKR(type.priceLKR)})
+                      {packages.map(pkg => (
+                        <option key={pkg.id} value={pkg.id}>
+                          {pkg.name}
                         </option>
                       ))}
                     </select>
@@ -302,9 +322,10 @@ Please confirm availability and provide payment instructions.`;
                     <input
                       type="time"
                       name="checkInTime"
-                      value={formData.checkInTime}
+                      value={selectedTimes.checkIn || formData.checkInTime}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-canopy focus:border-emerald-canopy transition-colors"
+                      disabled={Boolean(selectedTimes.checkIn)}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-canopy focus:border-emerald-canopy transition-colors disabled:bg-gray-100 disabled:text-gray-600"
                     />
                   </div>
                   <div>
@@ -328,9 +349,10 @@ Please confirm availability and provide payment instructions.`;
                     <input
                       type="time"
                       name="checkOutTime"
-                      value={formData.checkOutTime}
+                      value={selectedTimes.checkOut || formData.checkOutTime}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-canopy focus:border-emerald-canopy transition-colors"
+                      disabled={Boolean(selectedTimes.checkOut)}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-canopy focus:border-emerald-canopy transition-colors disabled:bg-gray-100 disabled:text-gray-600"
                     />
                   </div>
                 </div>
@@ -341,11 +363,11 @@ Please confirm availability and provide payment instructions.`;
                 <h2 className="text-2xl font-playfair font-bold text-night-charcoal mb-6">
                   Guests & Preferences
                 </h2>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <label className="flex items-center text-sm font-medium text-gray-700 mb-2">
                       <SafeIcon icon={FiUsers} className="w-4 h-4 mr-2 text-emerald-canopy" />
-                      Adults *
+                      Adults (age 18+) *
                     </label>
                     <select
                       name="adults"
@@ -360,7 +382,7 @@ Please confirm availability and provide payment instructions.`;
                   </div>
                   <div>
                     <label className="flex items-center text-sm font-medium text-gray-700 mb-2">
-                      Children
+                      Children (ages 5–17)
                     </label>
                     <select
                       name="children"
@@ -368,13 +390,32 @@ Please confirm availability and provide payment instructions.`;
                       onChange={handleInputChange}
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-canopy focus:border-emerald-canopy transition-colors"
                     >
-                      {[0, 1, 2].map(num => (
+                      {Array.from({ length: 5 - formData.adults }, (_, index) => index).map(num => (
                         <option key={num} value={num}>{num}</option>
                       ))}
                     </select>
                   </div>
                   <div>
+                    <label htmlFor="youngChildren" className="flex items-center text-sm font-medium text-gray-700 mb-2">
+                      <SafeIcon icon={FiUsers} className="w-4 h-4 mr-2 text-emerald-canopy" />
+                      Children under 5 (sharing a bed)
+                    </label>
+                    <select
+                      id="youngChildren"
+                      name="youngChildren"
+                      value={formData.youngChildren}
+                      onChange={handleInputChange}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-canopy focus:border-emerald-canopy transition-colors"
+                    >
+                      {Array.from({ length: 5 - formData.adults - formData.children }, (_, index) => index).map(num => (
+                        <option key={num} value={num}>{num}</option>
+                      ))}
+                    </select>
+                    <p className="mt-2 text-xs text-gray-500">Free; subject to confirmation. Does not affect the package supplement.</p>
+                  </div>
+                  <div className="md:col-span-2">
                     <label className="flex items-center text-sm font-medium text-gray-700 mb-2">
+                      <SafeIcon icon={FiCoffee} className="w-4 h-4 mr-2 text-emerald-canopy" />
                       Breakfast Preference
                     </label>
                     <select
@@ -472,26 +513,28 @@ Please confirm availability and provide payment instructions.`;
                   Price Summary
                 </h3>
                 <div className="space-y-2">
-                  <div className="flex justify-between">
-                    <span>Base Package ({formData.adults + formData.children} guests)</span>
-                    <div className="text-right">
-                      <span className="font-semibold">{formatPrice(calculateTotalPrice())}</span>
-                      <div className="text-sm text-gray-500">({formatPriceLKR(calculateTotalPriceLKR())})</div>
-                    </div>
+                  <div className="flex justify-between gap-4">
+                    <span className="min-w-0 break-words">{selectedPackage.name} — 2 guests</span>
+                    <span className="font-semibold whitespace-nowrap">{formatPrice(pricing.twoGuests)}</span>
                   </div>
-                  {parseInt(formData.adults) + parseInt(formData.children) > 2 && (
-                    <div className="flex justify-between text-sm text-gray-600">
-                      <span>Extra guests ({parseInt(formData.adults) + parseInt(formData.children) - 2} × $34)</span>
-                      <span>+{formatPrice((parseInt(formData.adults) + parseInt(formData.children) - 2) * 34)}</span>
+                  {extraGuests > 0 && (
+                    <div className="flex justify-between gap-4 text-sm text-gray-600">
+                      <span>Extra guests ({extraGuests} × {formatPrice(pricing.extraPerson)})</span>
+                      <span className="whitespace-nowrap">+ {formatPrice(extraGuests * pricing.extraPerson)}</span>
                     </div>
                   )}
-                  <div className="border-t pt-2 flex justify-between text-lg font-bold text-emerald-canopy">
-                    <span>Total</span>
-                    <div className="text-right">
-                      <span>{formatPrice(calculateTotalPrice())}</span>
-                      <div className="text-sm text-gray-500 font-normal">({formatPriceLKR(calculateTotalPriceLKR())})</div>
-                    </div>
+                  <div className="border-t pt-2 flex flex-col sm:flex-row sm:justify-between gap-2 sm:gap-4 text-lg font-bold text-emerald-canopy">
+                    <span className="min-w-0 break-words">Total for {chargeableGuests} chargeable guests{formData.youngChildren > 0 ? ` + ${formData.youngChildren} under 5 free` : ''}</span>
+                    <span className="sm:text-right whitespace-nowrap">
+                      {formatPrice(totalPrice)}
+                      {usdTotal && <span className="block text-sm font-normal text-gray-600">({usdTotal})</span>}
+                    </span>
                   </div>
+                  <p className="text-xs text-gray-500">
+                    {exchangeRateStatus === 'loading'
+                      ? 'Loading the USD estimate. Final confirmation and payment are in LKR.'
+                      : 'USD amounts are rounded estimates. Final confirmation and payment are in LKR.'}
+                  </p>
                 </div>
               </div>
 
@@ -500,12 +543,11 @@ Please confirm availability and provide payment instructions.`;
                 type="submit"
                 className="w-full py-4 bg-gradient-to-r from-emerald-canopy to-ocean-teal text-white font-semibold rounded-lg hover:shadow-lg transform hover:scale-105 transition-all duration-200 text-lg"
               >
-                Send Booking Request via WhatsApp
+                Send booking request
               </button>
 
               <p className="text-sm text-gray-600 text-center">
-                You'll be redirected to WhatsApp with your booking details pre-filled. 
-                Our team will confirm availability and provide payment instructions.
+                This opens WhatsApp with your booking details pre-filled. Our team will confirm availability and provide payment instructions.
               </p>
             </form>
           </motion.div>

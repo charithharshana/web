@@ -28,7 +28,8 @@ function SupremeDeluxeCabana() {
     'Accommodates 4 guests',
     'Smart Android TV',
     'Private kitchen with ingredients',
-    'Free water bottle & parking',
+    'Complimentary water bottles, dental kit, and toiletries',
+    'Complimentary coffee & tea ingredients',
     'Stunning mountain view',
     'Hot water & romantic bath tub',
     'Fully air-conditioned comfort',
@@ -37,20 +38,20 @@ function SupremeDeluxeCabana() {
 
   const galleryImages = [
     {
-      src: '/images/cabanas/supreme_deluxe/mountain-breeze-galle-supreme-deluxe-cabana-spacious-layout.jpeg',
-      alt: 'Mountain Breeze Galle Supreme Deluxe Cabana spacious interior with king bed and sofa bed'
+      src: '/images/cabanas/luxury/mountain-breeze-galle-luxury-cabana-interior-beds.webp',
+      alt: 'Cabana loft bed interior'
     },
     {
-      src: '/images/cabanas/supreme_deluxe/mountain-breeze-galle-supreme-deluxe-cabana-romantic-bath.jpeg',
-      alt: 'Mountain Breeze Galle Supreme Deluxe Cabana bathroom vanity and in-room amenities'
+      src: '/images/cabanas/luxury/mountain-breeze-galle-luxury-cabana-spacious-interior.webp',
+      alt: 'Spacious cabana interior accommodating up to 4 guests'
     },
     {
-      src: '/images/cabanas/supreme_deluxe/mountain-breeze-galle-supreme-deluxe-cabana-ultimate-luxury.jpeg',
-      alt: 'Mountain Breeze Galle Supreme Deluxe Cabana ultimate luxury accommodation for 4 guests'
+      src: '/images/cabanas/luxury/mountain-breeze-galle-luxury-cabana-exterior.webp',
+      alt: 'Cabana exterior and tropical garden views'
     },
     {
-      src: '/images/cabanas/supreme_deluxe/mountain-breeze-galle-supreme-deluxe-cabana-premium-amenities.jpeg',
-      alt: 'Mountain Breeze Galle Supreme Deluxe Cabana wall-mounted TV, speaker and in-room amenities'
+      src: '/images/cabanas/luxury/mountain-breeze-galle-luxury-cabana-amenities.webp',
+      alt: 'Cabana bed and in-room amenities'
     }
   ];
 
@@ -80,9 +81,11 @@ function SupremeDeluxeCabana() {
       <section className="relative h-screen flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
           <img
-            src="/images/cabanas/supreme_deluxe/mountain-breeze-galle-supreme-deluxe-cabana-exterior.jpeg"
-            alt="Mountain Breeze Galle Supreme Deluxe Cabana exterior A-frame and garden path"
-            className="w-full h-full object-cover"
+            src="/images/cabanas/luxury/mountain-breeze-galle-luxury-cabana-exterior.webp"
+            alt="Supreme Deluxe Cabana exterior with tropical garden setting"
+            width="1400"
+            height="1050"
+            className="w-full h-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black/70 to-black/40"></div>
         </div>

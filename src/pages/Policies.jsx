@@ -39,8 +39,8 @@ function Policies() {
       content: [
         'Base price includes 2 persons',
         'Maximum occupancy: 4 persons per cabana',
-        'Additional guests: +Rs. 10,000 per person',
-        'Children under 5: Free (when sharing bed with parents)',
+        'Additional-person charges vary by package and cabana; see the Packages page for exact rates',
+        'Children under 5 stay free when sharing a bed with parents; confirm this arrangement when booking',
         'Extra beds available on request (subject to space and additional charges)',
         'Group bookings may qualify for special rates'
       ]

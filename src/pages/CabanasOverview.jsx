@@ -18,7 +18,7 @@ function CabanasOverview() {
       id: 'luxury',
       name: 'Luxury Cabana',
       subtitle: 'Premium Comfort',
-      image: '/images/cabanas/luxury/mountain-breeze-galle-luxury-cabana-exterior.jpeg',
+      image: '/images/cabanas/supreme_deluxe/mountain-breeze-galle-supreme-deluxe-cabana-exterior.webp',
       description: 'Experience luxury with two comfortable beds - one deluxe king bed and one double bed. Perfect for families or groups of up to 4 guests seeking premium comfort.',
       features: [
         { icon: FiCoffee, text: 'Deluxe king bed + Double bed' },
@@ -32,7 +32,7 @@ function CabanasOverview() {
       id: 'supreme-deluxe',
       name: 'Supreme Deluxe Cabana',
       subtitle: 'Ultimate Luxury',
-      image: '/images/cabanas/supreme_deluxe/mountain-breeze-galle-supreme-deluxe-cabana-exterior.jpeg',
+      image: '/images/cabanas/luxury/mountain-breeze-galle-luxury-cabana-exterior.webp',
       description: 'The ultimate luxury experience with a deluxe king size bed and comfortable sofa bed. Accommodates up to 4 guests with premium amenities and stunning mountain views.',
       features: [
         { icon: FiCoffee, text: 'Deluxe king size bed + Sofa bed' },

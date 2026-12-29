@@ -2,6 +2,7 @@
 window.silktideCookieBannerManager = (function() {
   let config = {};
   let consentData = {};
+  let preferencesTrigger = null;
   
   // Default configuration
   const defaultConfig = {
@@ -40,7 +41,6 @@ window.silktideCookieBannerManager = (function() {
     if (!hasConsent()) {
       showBanner();
     } else {
-      showCookieIcon();
       applyConsent();
     }
   }
@@ -53,17 +53,17 @@ window.silktideCookieBannerManager = (function() {
   function createBannerHTML() {
     // Remove existing elements
     const existingBanner = document.getElementById('cookie-consent-banner');
-    const existingIcon = document.getElementById('cookie-icon');
     const existingModal = document.getElementById('cookie-preferences-modal');
     
     if (existingBanner) existingBanner.remove();
-    if (existingIcon) existingIcon.remove();
     if (existingModal) existingModal.remove();
 
     // Create banner
     const banner = document.createElement('div');
     banner.id = 'cookie-consent-banner';
     banner.className = 'cookie-consent-banner hidden';
+    banner.setAttribute('role', 'region');
+    banner.setAttribute('aria-label', 'Cookie settings');
     banner.innerHTML = `
       <h3>🍪 Cookie Settings</h3>
       <div>${config.text.banner.description}</div>
@@ -80,26 +80,22 @@ window.silktideCookieBannerManager = (function() {
       </div>
     `;
 
-    // Create cookie icon
-    const icon = document.createElement('div');
-    icon.id = 'cookie-icon';
-    icon.className = 'cookie-icon hidden';
-    icon.onclick = () => showPreferences();
-    icon.innerHTML = `
-      <svg viewBox="0 0 24 24">
-        <path d="M12,3A9,9 0 0,0 3,12A9,9 0 0,0 12,21A9,9 0 0,0 21,12C21,11.5 20.96,11 20.87,10.5C20.6,10 20,10 20,10.5A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4C12.18,4 12.35,4 12.53,4.05C13,4.12 13,3.5 12.5,3.5C12.33,3.5 12.17,3.5 12,3M15,6A1,1 0 0,0 14,7A1,1 0 0,0 15,8A1,1 0 0,0 16,7A1,1 0 0,0 15,6M17,10A1,1 0 0,0 16,11A1,1 0 0,0 17,12A1,1 0 0,0 18,11A1,1 0 0,0 17,10M19,14A1,1 0 0,0 18,15A1,1 0 0,0 19,16A1,1 0 0,0 20,15A1,1 0 0,0 19,14Z"/>
-      </svg>
-    `;
-
     // Create preferences modal
     const modal = document.createElement('div');
     modal.id = 'cookie-preferences-modal';
     modal.className = 'cookie-preferences-modal hidden';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'cookie-preferences-title');
     modal.innerHTML = createPreferencesHTML();
 
-    // Add to page
-    document.body.appendChild(banner);
-    document.body.appendChild(icon);
+    // Keep the initial notice in normal flow so it cannot cover page controls.
+    const root = document.getElementById('root');
+    if (root) {
+      root.parentNode.insertBefore(banner, root);
+    } else {
+      document.body.appendChild(banner);
+    }
     document.body.appendChild(modal);
   }
 
@@ -114,9 +110,15 @@ window.silktideCookieBannerManager = (function() {
         <div class="cookie-type">
           <div class="cookie-type-header">
             <h3>${type.name}</h3>
-            <div class="cookie-toggle ${isActive ? 'active' : ''} ${isRequired ? 'disabled' : ''}" 
-                 onclick="${isRequired ? '' : `silktideCookieBannerManager.toggleCookieType('${type.id}')`}">
-              <div class="cookie-toggle-slider"></div>
+            <div class="cookie-toggle ${isActive ? 'active' : ''} ${isRequired ? 'disabled' : ''}"
+                 role="switch"
+                 tabindex="${isRequired ? '-1' : '0'}"
+                 aria-checked="${isActive}"
+                 aria-label="${type.name} cookies"
+                 aria-disabled="${isRequired}"
+                 onclick="${isRequired ? '' : `silktideCookieBannerManager.toggleCookieType('${type.id}')`}"
+                 onkeydown="${isRequired ? '' : `if(event.key==='Enter'||event.key===' '){event.preventDefault();silktideCookieBannerManager.toggleCookieType('${type.id}')}`}">
+              <div class="cookie-toggle-slider" aria-hidden="true"></div>
             </div>
           </div>
           <p>${type.description}</p>
@@ -126,7 +128,7 @@ window.silktideCookieBannerManager = (function() {
 
     return `
       <div class="cookie-preferences-content">
-        <h2>${config.text.preferences.title}</h2>
+        <h2 id="cookie-preferences-title">${config.text.preferences.title}</h2>
         <p>${config.text.preferences.description}</p>
         ${cookieTypesHTML}
         <div class="preferences-buttons">
@@ -151,24 +153,63 @@ window.silktideCookieBannerManager = (function() {
     if (banner) banner.classList.add('hidden');
   }
 
-  function showCookieIcon() {
-    const icon = document.getElementById('cookie-icon');
-    if (icon) icon.classList.remove('hidden');
-  }
-
   function showPreferences() {
     const modal = document.getElementById('cookie-preferences-modal');
     if (modal) {
-      // Refresh the modal content
+      preferencesTrigger = document.activeElement;
       modal.innerHTML = createPreferencesHTML();
       modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      const root = document.getElementById('root');
+      if (root) root.inert = true;
+      const firstButton = modal.querySelector('button');
+      if (firstButton) firstButton.focus();
     }
   }
 
   function closePreferences() {
     const modal = document.getElementById('cookie-preferences-modal');
-    if (modal) modal.classList.add('hidden');
+    if (modal) {
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+      const root = document.getElementById('root');
+      if (root) root.inert = false;
+      if (preferencesTrigger && typeof preferencesTrigger.focus === 'function') {
+        preferencesTrigger.focus();
+      }
+    }
   }
+
+  function handleModalKeydown(event) {
+    const modal = document.getElementById('cookie-preferences-modal');
+    if (!modal || modal.classList.contains('hidden')) return;
+
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closePreferences();
+      return;
+    }
+
+    if (event.key !== 'Tab') return;
+    const focusable = Array.from(modal.querySelectorAll('button, [tabindex="0"]'))
+      .filter(element => !element.disabled && element.getAttribute('aria-disabled') !== 'true');
+    if (focusable.length === 0) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (!modal.contains(document.activeElement)) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    } else if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
+  document.addEventListener('keydown', handleModalKeydown);
 
   function acceptAll() {
     config.cookieTypes.forEach(type => {
@@ -177,7 +218,6 @@ window.silktideCookieBannerManager = (function() {
     });
     saveConsent();
     hideBanner();
-    showCookieIcon();
   }
 
   function rejectNonEssential() {
@@ -192,7 +232,6 @@ window.silktideCookieBannerManager = (function() {
     });
     saveConsent();
     hideBanner();
-    showCookieIcon();
   }
 
   function toggleCookieType(typeId) {
@@ -203,11 +242,8 @@ window.silktideCookieBannerManager = (function() {
       // Update toggle UI
       const toggle = document.querySelector(`[onclick*="${typeId}"]`);
       if (toggle) {
-        if (consentData[typeId]) {
-          toggle.classList.add('active');
-        } else {
-          toggle.classList.remove('active');
-        }
+        toggle.classList.toggle('active', consentData[typeId]);
+        toggle.setAttribute('aria-checked', String(consentData[typeId]));
       }
     }
   }
@@ -221,9 +257,13 @@ window.silktideCookieBannerManager = (function() {
       }
     });
     saveConsent();
+    const trigger = preferencesTrigger;
     closePreferences();
+    preferencesTrigger = null;
     hideBanner();
-    showCookieIcon();
+    if (trigger?.closest('#cookie-consent-banner')) {
+      document.getElementById('cookie-settings-button')?.focus();
+    }
   }
 
   function saveConsent() {

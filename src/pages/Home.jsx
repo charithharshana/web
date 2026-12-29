@@ -7,6 +7,8 @@ import SafeIcon from '../common/SafeIcon';
 import SEOHead from '../components/SEO/SEOHead';
 import StructuredData, { organizationSchema, lodgingBusinessSchema, localBusinessSchema, websiteSchema } from '../components/SEO/StructuredData';
 import { getSEOConfig } from '../utils/seoConfig';
+import { packages, formatPrice } from '../data/packages';
+import { reviews, REVIEW_SOURCES } from '../data/reviews';
 
 const { FiStar, FiMapPin, FiWifi, FiCoffee } = FiIcons;
 const { FaPaw, FaHotTub } = FaIcons;
@@ -16,24 +18,24 @@ function Home() {
 
   const heroImages = [
     {
-      src: '/images/hero/mountain-breeze-galle-scenic-mountain-garden-views.jpg',
-      alt: 'Mountain Breeze Galle scenic mountain and tropical garden views'
+      src: '/images/hero/mountain-breeze-galle-cabanas-tropical-garden.webp',
+      alt: 'Both Mountain Breeze cabanas surrounded by tropical gardens'
     },
     {
-      src: '/images/hero/mountain-breeze-galle-overview-landscape.jpg',
-      alt: 'Mountain Breeze Galle Cabanas overview of all facilities and mountain landscape'
+      src: '/images/hero/mountain-breeze-galle-luxury-cabana-exterior.webp',
+      alt: 'A-frame cabana with warm curtains and a tropical garden'
     },
     {
-      src: '/images/hero/mountain-breeze-galle-romantic-evening-setup.jpg',
-      alt: 'Mountain Breeze Galle romantic evening setup with candlelit ambiance'
+      src: '/images/hero/mountain-breeze-galle-cabanas-night.webp',
+      alt: 'Mountain Breeze cabanas illuminated at blue hour'
     },
     {
-      src: '/images/hero/mountain-breeze-galle-cabana-exterior-landscape.jpg',
-      alt: 'The Mountain Breeze Galle Cabanas luxury exterior and garden landscape'
+      src: '/images/hero/mountain-breeze-galle-misty-forest.webp',
+      alt: 'Mist among the forest canopy surrounding Mountain Breeze'
     },
     {
-      src: '/images/hero/mountain-breeze-galle-mountain-view-cabana-interior.jpg',
-      alt: 'Mountain Breeze Galle mountain view cabana luxury interior'
+      src: '/images/cabanas/mountain-breeze-galle-mountain-view-cabana-cozy-interior.webp',
+      alt: 'Mountain-view cabana bedroom interior'
     }
   ];
 
@@ -70,54 +72,19 @@ function Home() {
     }
   ];
 
-  const packages = [
-    {
-      name: "Full Board",
-      price: "$72",
-      priceLKR: "(Rs. 21,500)",
-      description: "Complete experience with all meals and overnight stay",
-      features: ["Welcome drinks", "All meals", "Overnight stay", "Amenities access"]
-    },
-    {
-      name: "Cabana Only",
-      price: "$49",
-      priceLKR: "(Rs. 14,500)",
-      description: "Peaceful overnight stay with full amenities",
-      features: ["Overnight stay", "Kitchenette access", "Wi-Fi", "Hot tub access"]
-    },
-    {
-      name: "Night Out",
-      price: "$47",
-      priceLKR: "(Rs. 14,000)",
-      description: "Evening to morning experience (5PM-9AM)",
-      features: ["Meals & drinks", "Evening ambiance", "Overnight stay"]
-    },
-    {
-      name: "Day Out",
-      price: "$39",
-      priceLKR: "(Rs. 11,500)",
-      description: "Perfect day retreat (10AM-4PM)",
-      features: ["Lunch & dessert", "Welcome drinks", "Day use amenities"]
-    }
-  ];
+  const popularPackageIds = ['full-board', 'cabana-only-full-day', 'night-out-meals', 'day-out-meals'];
+  const popularPackages = popularPackageIds.map(id => packages.find(pkg => pkg.id === id));
 
-  const testimonials = [
-    {
-      text: "Highly recommended! We really enjoyed our one-night stay — great value for money. The host was also very helpful and welcoming.",
-      author: "Mohanashiyaam Balasubramaniam",
-      rating: 5
-    },
-    {
-      text: "We had an amazing experience… Great hospitality… place was clean, peaceful and beautifully arranged.",
-      author: "Akash Snenevirathne",
-      rating: 5
-    },
-    {
-      text: "Absolutely… worth the price… friendly service… very calm environment. Highly recommend.",
-      author: "Yemesha Kayangi",
-      rating: 5
-    }
-  ];
+  const testimonials = reviews
+    .filter(review => review.text && review.source === 'google')
+    .slice(0, 3)
+    .map(review => ({
+      text: review.text,
+      author: review.author,
+      rating: review.rating,
+      date: review.date,
+      source: REVIEW_SOURCES[review.source]
+    }));
 
   const seoConfig = getSEOConfig('home');
 
@@ -144,7 +111,7 @@ function Home() {
               key={index}
               src={image.src}
               alt={image.alt}
-              className="w-full h-full object-cover absolute inset-0"
+              className="w-full h-full object-cover object-center absolute inset-0"
               initial={{ opacity: 0 }}
               animate={{
                 opacity: index === currentImageIndex ? 1 : 0,
@@ -256,54 +223,68 @@ function Home() {
       </section>
 
       {/* Popular Packages */}
-      <section className="py-20 bg-gradient-to-br from-emerald-canopy/10 to-ocean-teal/10">
+      <section aria-labelledby="popular-packages-heading" className="py-16 sm:py-20 bg-gradient-to-br from-emerald-canopy/10 to-ocean-teal/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ y: 50, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
+            className="text-center mb-10 sm:mb-12"
           >
-            <h2 className="text-4xl md:text-5xl font-playfair font-bold text-night-charcoal mb-4">
+            <h2 id="popular-packages-heading" className="text-4xl md:text-5xl font-playfair font-bold text-night-charcoal mb-4">
               Popular Packages
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            <p className="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto">
               Choose from our carefully crafted experiences designed for every type of getaway
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {packages.map((pkg, index) => (
-              <motion.div
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 sm:gap-6 items-stretch">
+            {popularPackages.map((pkg, index) => (
+              <motion.article
                 key={pkg.name}
                 initial={{ y: 50, opacity: 0 }}
                 whileInView={{ y: 0, opacity: 1 }}
                 transition={{ delay: index * 0.1, duration: 0.8 }}
                 viewport={{ once: true }}
-                className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300"
+                className="h-full min-w-0 bg-white rounded-2xl border border-emerald-canopy/10 shadow-lg hover:shadow-xl transition-shadow duration-300"
               >
-                <div className="p-6">
-                  <h3 className="text-2xl font-playfair font-bold text-night-charcoal mb-2">{pkg.name}</h3>
-                  <div className="text-3xl font-bold text-emerald-canopy mb-1">{pkg.price}</div>
-                  <div className="text-sm text-gray-500 mb-3">{pkg.priceLKR}</div>
-                  <p className="text-gray-600 mb-4">{pkg.description}</p>
-                  <ul className="space-y-2 mb-6">
-                    {pkg.features.map((feature, i) => (
-                      <li key={i} className="flex items-center text-sm text-gray-600">
-                        <SafeIcon icon={FiStar} className="w-4 h-4 text-ceylon-gold mr-2" />
-                        {feature}
+                <div className="h-full flex flex-col p-5 sm:p-6">
+                  <h3 className="sm:min-h-16 flex items-start text-2xl leading-8 font-playfair font-bold text-night-charcoal mb-4">{pkg.name}</h3>
+
+                  <div className="rounded-xl bg-ivory-mist border border-emerald-canopy/10 p-4 mb-5">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-3">2-person rates</p>
+                    <dl className="space-y-2 text-sm">
+                      <div className="flex items-baseline justify-between gap-3">
+                        <dt className="text-gray-600">Luxury</dt>
+                        <dd className="font-bold text-emerald-canopy whitespace-nowrap">{formatPrice(pkg.prices.luxury.twoGuests)}</dd>
+                      </div>
+                      <div className="flex items-baseline justify-between gap-3">
+                        <dt className="text-gray-600">Supreme Deluxe</dt>
+                        <dd className="font-bold text-emerald-canopy whitespace-nowrap">{formatPrice(pkg.prices['supreme-deluxe'].twoGuests)}</dd>
+                      </div>
+                    </dl>
+                  </div>
+
+                  <p className="text-sm leading-6 text-gray-600 mb-5">{pkg.description}</p>
+                  <ul className="space-y-3 mb-6">
+                    {pkg.inclusions.slice(0, 4).map((feature) => (
+                      <li key={feature} className="flex items-start gap-2 text-sm leading-5 text-gray-600">
+                        <SafeIcon icon={FiStar} className="w-4 h-4 text-ceylon-gold mt-0.5 flex-shrink-0" aria-hidden="true" />
+                        <span>{feature}</span>
                       </li>
                     ))}
                   </ul>
                   <Link
                     to="/packages"
-                    className="block w-full text-center px-6 py-3 bg-gradient-to-r from-emerald-canopy to-ocean-teal text-white font-semibold rounded-lg hover:shadow-lg transform hover:scale-105 transition-all duration-200"
+                    className="mt-auto min-h-12 w-full inline-flex items-center justify-center px-6 py-3 bg-gradient-to-r from-emerald-canopy to-ocean-teal text-white text-center font-semibold rounded-lg hover:shadow-lg transition-shadow duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-canopy"
+                    aria-label={`Learn more about ${pkg.name}`}
                   >
                     Learn More
                   </Link>
                 </div>
-              </motion.div>
+              </motion.article>
             ))}
           </div>
         </div>
@@ -325,12 +306,13 @@ function Home() {
                   <SafeIcon key={i} icon={FiStar} className="w-6 h-6 text-ceylon-gold fill-current" />
                 ))}
               </div>
-              <span className="ml-3 text-2xl font-bold text-night-charcoal">4.9/5</span>
+              <span className="ml-3 text-2xl font-bold text-night-charcoal">{REVIEW_SOURCES.google.ratingLabel}</span>
+              <span className="ml-2 text-xs text-gray-500">checked {REVIEW_SOURCES.google.checkedAt}</span>
             </div>
             <h2 className="text-4xl md:text-5xl font-playfair font-bold text-night-charcoal mb-4">
               Guest Reviews
             </h2>
-            <p className="text-xl text-gray-600">Rated by 44+ guests on Google</p>
+            <p className="text-xl text-gray-600">Based on {REVIEW_SOURCES.google.reviewCount} public Google reviews</p>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -348,8 +330,9 @@ function Home() {
                     <SafeIcon key={i} icon={FiStar} className="w-5 h-5 text-ceylon-gold fill-current" />
                   ))}
                 </div>
-                <p className="text-gray-700 mb-4 italic">"{testimonial.text}"</p>
-                <p className="font-semibold text-night-charcoal">— {testimonial.author}</p>
+                <blockquote className="text-gray-700 mb-4 italic line-clamp-5">“{testimonial.text}”</blockquote>
+                <p className="font-semibold text-night-charcoal break-words">— {testimonial.author}</p>
+                <p className="text-sm text-gray-500 mt-1">{testimonial.date} · {testimonial.source.name}</p>
               </motion.div>
             ))}
           </div>
@@ -365,7 +348,7 @@ function Home() {
               to="/reviews"
               className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-emerald-canopy to-ocean-teal text-white font-semibold rounded-lg hover:shadow-lg transform hover:scale-105 transition-all duration-200"
             >
-              Read All Reviews
+              Read guest reviews
             </Link>
           </motion.div>
         </div>

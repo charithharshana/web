@@ -90,9 +90,9 @@ function Footer() {
                 <SafeIcon icon={FiPhone} className="w-5 h-5 text-emerald-canopy" />
                 <span className="text-gray-300">+94 77 514 5131</span>
               </div>
-              <div className="flex items-center space-x-3">
-                <SafeIcon icon={FiMail} className="w-5 h-5 text-emerald-canopy" />
-                <span className="text-gray-300">contact@mountainbreezegalle.com</span>
+              <div className="flex items-center gap-3 min-w-0">
+                <SafeIcon icon={FiMail} className="w-5 h-5 flex-shrink-0 text-emerald-canopy" />
+                <a href="mailto:contact@mountainbreezegalle.com" className="min-w-0 break-all text-gray-300 hover:text-ceylon-gold">contact@mountainbreezegalle.com</a>
               </div>
               <div className="flex items-start space-x-3">
                 <SafeIcon icon={FiMapPin} className="w-5 h-5 text-emerald-canopy mt-1" />
@@ -173,27 +173,33 @@ function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="border-t border-gray-700 mt-8 pt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center mb-4">
-            <p className="text-gray-400 text-sm">
-              © 2025 The Mountain Breeze Galle Cabanas. All rights reserved.
-            </p>
-            <div className="flex space-x-6 mt-4 md:mt-0">
-              <Link to="/privacy-policy" className="text-gray-400 hover:text-ceylon-gold text-sm transition-colors">
-                Privacy Policy
-              </Link>
-              <Link to="/terms-of-service" className="text-gray-400 hover:text-ceylon-gold text-sm transition-colors">
-                Terms of Service
-              </Link>
-              <Link to="/policies" className="text-gray-400 hover:text-ceylon-gold text-sm transition-colors">
-                Policies
-              </Link>
-              <Link to="/faqs" className="text-gray-400 hover:text-ceylon-gold text-sm transition-colors">
-                FAQs
-              </Link>
-            </div>
-          </div>
-          <div className="text-center">
+        <div className="border-t border-gray-700 mt-8 pt-8 flex flex-col items-center gap-4 text-center">
+          <p className="text-gray-400 text-sm">
+            © 2027 The Mountain Breeze Galle Cabanas. All rights reserved.
+          </p>
+          <nav aria-label="Legal and cookie settings" className="flex flex-wrap justify-center items-center gap-x-6 gap-y-2">
+            <Link to="/privacy-policy" className="text-gray-400 hover:text-ceylon-gold text-sm transition-colors">
+              Privacy Policy
+            </Link>
+            <Link to="/terms-of-service" className="text-gray-400 hover:text-ceylon-gold text-sm transition-colors">
+              Terms of Service
+            </Link>
+            <Link to="/policies" className="text-gray-400 hover:text-ceylon-gold text-sm transition-colors">
+              Policies
+            </Link>
+            <Link to="/faqs" className="text-gray-400 hover:text-ceylon-gold text-sm transition-colors">
+              FAQs
+            </Link>
+            <button
+              id="cookie-settings-button"
+              type="button"
+              onClick={() => window.silktideCookieBannerManager?.showPreferences()}
+              className="min-h-11 text-gray-400 hover:text-ceylon-gold text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ceylon-gold"
+            >
+              Cookie settings
+            </button>
+          </nav>
+          <div>
             <p className="text-gray-400 text-sm">
               Built with ❤️ by{' '}
               <a

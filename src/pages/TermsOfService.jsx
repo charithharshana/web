@@ -56,7 +56,7 @@ function TermsOfService() {
                 <li>• A deposit may be required to secure your reservation</li>
                 <li>• Check-in time is 2:00 PM, check-out time is 11:00 AM</li>
                 <li>• Valid identification is required at check-in</li>
-                <li>• Rates are quoted in USD and LKR and are subject to change</li>
+                <li>• Rates are quoted in Sri Lankan rupees (LKR) and are subject to change</li>
               </ul>
 
               <h2 className="text-3xl font-playfair font-bold text-night-charcoal mb-6">

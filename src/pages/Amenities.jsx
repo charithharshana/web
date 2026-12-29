@@ -3,11 +3,38 @@ import { motion } from 'framer-motion';
 import * as FiIcons from 'react-icons/fi';
 import * as FaIcons from 'react-icons/fa';
 import SafeIcon from '../common/SafeIcon';
+import SEOHead from '../components/SEO/SEOHead';
+import { getSEOConfig } from '../utils/seoConfig';
 
-const { FiWifi, FiCoffee, FiTv, FiCar, FiUmbrella, FiClock } = FiIcons;
-const { FaHotTub, FaPaw, FaUtensils } = FaIcons;
+const { FiWifi, FiCoffee, FiTv, FiCar, FiUmbrella, FiClock, FiDroplet } = FiIcons;
+const { FaHotTub, FaPaw, FaUtensils, FaSoap } = FaIcons;
 
 function Amenities() {
+  const seoConfig = getSEOConfig('amenities');
+
+  const complimentaryEssentials = [
+    {
+      icon: FiDroplet,
+      title: 'Complimentary Water Bottles',
+      description: 'Fresh drinking water provided for your stay.'
+    },
+    {
+      icon: FaSoap,
+      title: 'Complimentary Dental Kit',
+      description: 'A dental essentials kit is available in your cabana.'
+    },
+    {
+      icon: FiCoffee,
+      title: 'Coffee & Tea Ingredients',
+      description: 'Complimentary coffee and tea supplies for refreshments during your stay.'
+    },
+    {
+      icon: FaSoap,
+      title: 'Bathroom Essentials',
+      description: 'Hand wash, body wash, body lotion, shower gel, and shampoo.'
+    }
+  ];
+
   const onSiteAmenities = [
     {
       icon: FaHotTub,
@@ -76,7 +103,11 @@ function Amenities() {
 
   const roomAmenities = [
     'Air conditioning',
-    'Private bathroom with toiletries',
+    'Private bathroom with complimentary toiletries',
+    'Complimentary water bottles and dental kit',
+    'Complimentary coffee and tea ingredients',
+    'Hand wash, body wash, body lotion, shower gel, and shampoo',
+    'Washing machine and laundry detergent in the Luxury Cabana',
     'Balcony with garden/mountain views',
     'Kitchenette with refrigerator',
     'Satellite TV',
@@ -92,13 +123,21 @@ function Amenities() {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.5 }}
     >
+      <SEOHead
+        title={seoConfig.title}
+        description={seoConfig.description}
+        keywords={seoConfig.keywords}
+        canonicalUrl={seoConfig.canonicalUrl}
+        ogImage={seoConfig.ogImage}
+      />
+
       {/* Hero Section */}
       <section className="relative py-20 bg-gradient-to-br from-emerald-canopy to-ocean-teal text-white">
         <div className="absolute inset-0 opacity-20">
           <img
-            src="https://lh3.googleusercontent.com/p/AF1QipNFJ7s18OqqIOZeqGk1ZVKIEnntyeULruVnl_q9=w1200"
-            alt="Mountain Breeze Amenities"
-            className="w-full h-full object-cover"
+            src="/images/hero/mountain-breeze-galle-cabana-night-garden.webp"
+            alt="Illuminated cabana and gardens at Mountain Breeze"
+            className="w-full h-full object-cover object-center"
           />
         </div>
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -118,6 +157,60 @@ function Amenities() {
           >
             Enjoy luxury amenities and personalized service designed for your comfort and convenience.
           </motion.p>
+        </div>
+      </section>
+
+      {/* Complimentary Essentials */}
+      <section className="py-20 bg-ivory-mist">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ y: 50, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-4xl md:text-5xl font-playfair font-bold text-night-charcoal mb-4">
+              Complimentary Guest Essentials
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Thoughtful essentials provided to make your stay comfortable and convenient
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {complimentaryEssentials.map((amenity, index) => (
+              <motion.div
+                key={amenity.title}
+                initial={{ y: 50, opacity: 0 }}
+                whileInView={{ y: 0, opacity: 1 }}
+                transition={{ delay: index * 0.1, duration: 0.8 }}
+                viewport={{ once: true }}
+                className="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
+              >
+                <div className="w-16 h-16 bg-gradient-to-r from-emerald-canopy to-ocean-teal rounded-full flex items-center justify-center mx-auto mb-4">
+                  <SafeIcon icon={amenity.icon} className="w-8 h-8 text-white" />
+                </div>
+                <h3 className="text-xl font-semibold text-night-charcoal mb-3 text-center">
+                  {amenity.title}
+                </h3>
+                <p className="text-gray-600 text-center">{amenity.description}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <motion.div
+            initial={{ y: 30, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="max-w-4xl mx-auto mt-8 bg-gradient-to-r from-emerald-canopy to-ocean-teal text-white rounded-2xl p-6 sm:p-8 shadow-lg"
+          >
+            <h3 className="text-2xl font-playfair font-bold mb-3 text-center">Luxury Cabana Laundry Facilities</h3>
+            <p className="text-center text-lg">
+              The Luxury Cabana includes a washing machine and laundry detergent, along with the full range of cabana amenities.
+            </p>
+          </motion.div>
         </div>
       </section>
 

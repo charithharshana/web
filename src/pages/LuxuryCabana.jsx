@@ -19,7 +19,8 @@ function LuxuryCabana() {
     { icon: FaHotTub, title: 'Hot Water & Bath Tub', description: 'Romantic bath tub experience' },
     { icon: FiTv, title: 'Smart Android TV', description: 'Entertainment and connectivity' },
     { icon: FiUsers, title: 'Accommodates 4 Guests', description: 'Perfect for families or groups' },
-    { icon: FiCoffee, title: 'Free Water & Parking', description: 'Complimentary amenities' }
+    { icon: FiCoffee, title: 'Complimentary Essentials', description: 'Water, toiletries, coffee & tea ingredients' },
+    { icon: FiClock, title: 'Laundry Facilities', description: 'Washing machine and laundry detergent provided' }
   ];
 
   const inclusions = [
@@ -29,7 +30,9 @@ function LuxuryCabana() {
     'Hot water & romantic bath tub',
     'Free WiFi & Smart Android TV',
     'Private kitchen with ingredients',
-    'Free water bottle & parking',
+    'Complimentary water bottles, dental kit, and toiletries',
+    'Complimentary coffee & tea ingredients',
+    'Washing machine & laundry detergent',
     'Stunning mountain view',
     'Daily housekeeping service',
     'Pet-friendly accommodation'
@@ -37,20 +40,20 @@ function LuxuryCabana() {
 
   const galleryImages = [
     {
-      src: '/images/cabanas/luxury/mountain-breeze-galle-luxury-cabana-interior-beds.jpeg',
-      alt: 'Mountain Breeze Galle Luxury Cabana loft bed interior'
+      src: '/images/cabanas/supreme_deluxe/mountain-breeze-galle-supreme-deluxe-cabana-spacious-layout.webp',
+      alt: 'Spacious cabana lounge with sofa seating and staircase'
     },
     {
-      src: '/images/cabanas/luxury/mountain-breeze-galle-luxury-cabana-spacious-interior.jfif',
-      alt: 'Mountain Breeze Galle spacious luxury cabana accommodating up to 4 guests'
+      src: '/images/cabanas/supreme_deluxe/mountain-breeze-galle-supreme-deluxe-cabana-romantic-bath.webp',
+      alt: 'Cabana bathroom vanity and in-room amenities'
     },
     {
-      src: '/images/cabanas/luxury/mountain-breeze-galle-luxury-cabana-exterior.jpeg',
-      alt: 'Mountain Breeze Galle Luxury Cabana exterior and tropical garden views'
+      src: '/images/cabanas/supreme_deluxe/mountain-breeze-galle-supreme-deluxe-cabana-ultimate-luxury.webp',
+      alt: 'Cabana interior with loft bedroom and kitchenette'
     },
     {
-      src: '/images/cabanas/luxury/mountain-breeze-galle-luxury-cabana-amenities.jpeg',
-      alt: 'Mountain Breeze Galle Luxury Cabana bed and in-room amenities'
+      src: '/images/cabanas/supreme_deluxe/mountain-breeze-galle-supreme-deluxe-cabana-premium-amenities.webp',
+      alt: 'Cabana wall-mounted TV, speaker and in-room amenities'
     }
   ];
 
@@ -80,9 +83,11 @@ function LuxuryCabana() {
       <section className="relative h-screen flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
           <img
-            src="/images/cabanas/luxury/mountain-breeze-galle-luxury-cabana-exterior.jpeg"
-            alt="Mountain Breeze Galle Luxury Cabana exterior with tropical garden setting"
-            className="w-full h-full object-cover"
+            src="/images/cabanas/supreme_deluxe/mountain-breeze-galle-supreme-deluxe-cabana-exterior.webp"
+            alt="Luxury Cabana exterior with tropical garden and stone path"
+            width="1400"
+            height="1050"
+            className="w-full h-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-black/30"></div>
         </div>

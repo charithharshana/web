@@ -10,6 +10,7 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+.wrangler
 *.local
 
 # Editor directories and files
@@ -24,6 +25,9 @@ dist-ssr
 *.sw?
 .env
 .dev.vars
+
+# Local source-photo archives (optimized deployable assets remain in public/images)
+image-sources/
 
 # Docs 
 docs/

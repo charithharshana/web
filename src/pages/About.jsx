@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import * as FiIcons from 'react-icons/fi';
 import * as FaIcons from 'react-icons/fa';
 import SafeIcon from '../common/SafeIcon';
+import { REVIEW_SOURCES } from '../data/reviews';
 
 const { FiHeart, FiStar, FiUsers, FiAward } = FiIcons;
 const { FaPaw, FaLeaf } = FaIcons;
@@ -32,10 +33,10 @@ function About() {
   ];
 
   const stats = [
-    { number: '4.9', label: 'Average Rating', suffix: '/5' },
-    { number: '44', label: 'Happy Guests', suffix: '+' },
+    { number: String(REVIEW_SOURCES.google.rating), label: 'Google Rating', suffix: '/5' },
+    { number: String(REVIEW_SOURCES.google.reviewCount), label: `Google Reviews (${REVIEW_SOURCES.google.checkedAt})`, suffix: '' },
     { number: '2', label: 'Luxury Cabanas', suffix: '' },
-    { number: '100', label: 'Guest Satisfaction', suffix: '%' }
+    { number: String(REVIEW_SOURCES.booking.rating), label: `Booking.com Rating (${REVIEW_SOURCES.booking.checkedAt})`, suffix: '/10' }
   ];
 
   return (
@@ -49,9 +50,9 @@ function About() {
       <section className="relative py-20 bg-gradient-to-br from-emerald-canopy to-ocean-teal text-white">
         <div className="absolute inset-0 opacity-20">
           <img
-            src="/images/hero/mountain-breeze-galle-location-hero.jpg"
-            alt="About Mountain Breeze"
-            className="w-full h-full object-cover"
+            src="/images/hero/mountain-breeze-galle-cabanas-tropical-garden.webp"
+            alt="Mountain Breeze cabanas in their tropical gardens"
+            className="w-full h-full object-cover object-center"
           />
         </div>
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -80,8 +81,8 @@ function About() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <motion.div
-              initial={{ x: -50, opacity: 0 }}
-              whileInView={{ x: 0, opacity: 1 }}
+              initial={{ y: 30, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
             >
@@ -101,22 +102,24 @@ function About() {
               </p>
               <p className="text-lg text-gray-600 leading-relaxed">
                 Today, we're proud to be recognized as one of Galle's premier boutique accommodations, 
-                with a 4.9-star rating from our delighted guests who return again and again to 
-                experience our mountain breezes and warm hospitality.
+                with a {REVIEW_SOURCES.google.rating}-star Google rating from {REVIEW_SOURCES.google.reviewCount} public reviews.
+                Guests frequently highlight our mountain breezes, peaceful setting, and warm hospitality.
               </p>
             </motion.div>
             
             <motion.div
-              initial={{ x: 50, opacity: 0 }}
-              whileInView={{ x: 0, opacity: 1 }}
+              initial={{ y: 30, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
               className="relative"
             >
               <img
-                src="/images/hero/mountain-breeze-galle-about-property.jpg"
-                alt="Mountain Breeze property"
-                className="w-full h-96 object-cover rounded-xl shadow-lg"
+                src="/images/gallery/cabanas-tropical-garden.webp"
+                alt="The two Mountain Breeze cabanas and their tropical gardens"
+                width="1600"
+                height="1200"
+                className="w-full h-96 object-cover object-center rounded-xl shadow-lg"
               />
             </motion.div>
           </div>
@@ -205,22 +208,24 @@ function About() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <motion.div
-              initial={{ x: -50, opacity: 0 }}
-              whileInView={{ x: 0, opacity: 1 }}
+              initial={{ y: 30, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
               className="relative"
             >
               <img
-                src="/images/more/mountain-breeze-galle-scenic-mountain-garden-view.jpg"
-                alt="Sustainable practices"
-                className="w-full h-96 object-cover rounded-xl shadow-lg"
+                src="/images/nature/mountain-breeze-galle-misty-forest.webp"
+                alt="Misty forest surrounding The Mountain Breeze"
+                width="1200"
+                height="1600"
+                className="w-full h-96 object-cover object-center rounded-xl shadow-lg"
               />
             </motion.div>
 
             <motion.div
-              initial={{ x: 50, opacity: 0 }}
-              whileInView={{ x: 0, opacity: 1 }}
+              initial={{ y: 30, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
             >

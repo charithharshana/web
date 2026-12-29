@@ -267,13 +267,68 @@ function Experiences() {
         </div>
       </section>
 
+      {/* Nature at the Property */}
+      <section aria-labelledby="property-nature-heading" className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 id="property-nature-heading" className="text-4xl md:text-5xl font-playfair font-bold text-night-charcoal mb-4">
+              Nature Around Your Cabana
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Slow mornings, misty greenery, and birdlife photographed around The Mountain Breeze.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[
+              {
+                src: '/images/nature/mountain-breeze-galle-misty-forest.webp',
+                alt: 'Mist among the forest canopy around Mountain Breeze',
+                title: 'Misty forest mornings'
+              },
+              {
+                src: '/images/nature/mountain-breeze-galle-green-parrots.webp',
+                alt: 'Green parrots perched on a tree at Mountain Breeze',
+                title: 'Colorful birdlife'
+              },
+              {
+                src: '/images/nature/mountain-breeze-galle-hornbills.webp',
+                alt: 'Hornbills resting among tree branches near the cabanas',
+                title: 'Hornbills in the trees'
+              }
+            ].map((image, index) => (
+              <motion.figure
+                key={image.src}
+                initial={{ y: 30, opacity: 0 }}
+                whileInView={{ y: 0, opacity: 1 }}
+                transition={{ delay: index * 0.1, duration: 0.6 }}
+                viewport={{ once: true }}
+                className="overflow-hidden rounded-xl bg-ivory-mist shadow-lg"
+              >
+                <img
+                  src={image.src}
+                  alt={image.alt}
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-72 object-cover object-center"
+                />
+                <figcaption className="p-5 text-center font-semibold text-night-charcoal">
+                  {image.title}
+                </figcaption>
+              </motion.figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Transportation & Booking */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <motion.div
-              initial={{ x: -50, opacity: 0 }}
-              whileInView={{ x: 0, opacity: 1 }}
+              initial={{ y: 30, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
             >
@@ -311,8 +366,8 @@ function Experiences() {
             </motion.div>
             
             <motion.div
-              initial={{ x: 50, opacity: 0 }}
-              whileInView={{ x: 0, opacity: 1 }}
+              initial={{ y: 30, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
               className="bg-gradient-to-br from-emerald-canopy/10 to-ocean-teal/10 rounded-2xl p-8"

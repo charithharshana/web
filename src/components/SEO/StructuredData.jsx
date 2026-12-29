@@ -112,13 +112,13 @@ export const lodgingBusinessSchema = {
   ],
   "aggregateRating": {
     "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "reviewCount": "44",
+    "ratingValue": "4.8",
+    "reviewCount": "174",
     "bestRating": "5",
     "worstRating": "1"
   },
-  "priceRange": "$39-$72",
-  "currenciesAccepted": "USD, LKR",
+  "priceRange": "LKR 8,500-28,500",
+  "currenciesAccepted": "LKR",
   "paymentAccepted": "Cash, Credit Card, Bank Transfer",
   "checkinTime": "14:00",
   "checkoutTime": "10:00",
@@ -218,7 +218,7 @@ export const localBusinessSchema = {
     "longitude": -80.2210
   },
   "url": "https://mountainbreezegalle.com",
-  "priceRange": "$39-$72",
+  "priceRange": "LKR 8,500-28,500",
   "openingHours": ["Mo-Su 00:00-23:59"]
 };
 

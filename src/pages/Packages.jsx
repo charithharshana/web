@@ -1,158 +1,30 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import * as FiIcons from 'react-icons/fi';
 import SafeIcon from '../common/SafeIcon';
+import SEOHead from '../components/SEO/SEOHead';
+import { getSEOConfig } from '../utils/seoConfig';
+import { cabanas, packages, calculatePackagePrice, formatPrice, getPackageImage } from '../data/packages';
+import { useExchangeRate, formatUsdEstimate } from '../hooks/useExchangeRate';
 
-const { FiStar, FiClock, FiUsers, FiCoffee } = FiIcons;
+const { FiClock, FiUsers, FiCheck, FiArrowRight, FiInfo } = FiIcons;
 
 function Packages() {
   const [selectedGuests, setSelectedGuests] = useState(2);
+  const [selectedCabana, setSelectedCabana] = useState('luxury');
+  const { exchangeRate, status } = useExchangeRate();
+  const navigate = useNavigate();
+  const seoConfig = getSEOConfig('packages');
+  const currentCabana = cabanas.find(cabana => cabana.id === selectedCabana);
 
-  const packages = [
-    {
-      id: 'full-board',
-      name: 'Full Board',
-      subtitle: 'Complete Experience',
-      basePrice: 72,
-      basePriceLKR: 21500,
-      description: 'The ultimate getaway with all meals, overnight stay, and full amenities access.',
-      checkIn: '10:00 AM or 5:00 PM',
-      checkOut: '9:00 AM or 4:00 PM',
-      duration: 'Flexible timing',
-      inclusions: [
-        'Welcome drinks on arrival',
-        'All meals (breakfast, lunch, dinner)',
-        'Overnight accommodation',
-        'Hot tub access',
-        'Free Wi-Fi & amenities',
-        'Daily housekeeping'
-      ],
-      image: '/images/cabanas/supreme_deluxe/mountain-breeze-galle-supreme-deluxe-cabana-exterior.jpeg',
-      popular: true
-    },
-    {
-      id: 'cabana-only',
-      name: 'Cabana Only',
-      subtitle: 'Pure Relaxation',
-      basePrice: 49,
-      basePriceLKR: 14500,
-      description: 'Peaceful overnight stay with full access to amenities and facilities.',
-      checkIn: '2:00 PM',
-      checkOut: '10:00 AM',
-      duration: 'Overnight',
-      inclusions: [
-        'Overnight accommodation',
-        'Hot tub access',
-        'Kitchenette facilities',
-        'Free Wi-Fi',
-        'Daily housekeeping',
-        'Garden access'
-      ],
-      image: '/images/cabanas/mountain-breeze-galle-mountain-view-cabana-cozy-interior.jpg'
-    },
-    {
-      id: 'night-out-meals',
-      name: 'Night Out with Meals',
-      subtitle: 'Evening Escape',
-      basePrice: 47,
-      basePriceLKR: 14000,
-      description: 'Perfect evening retreat with dinner, overnight stay, and breakfast.',
-      checkIn: '5:00 PM',
-      checkOut: '9:00 AM',
-      duration: '16 hours',
-      inclusions: [
-        'Welcome drinks',
-        'Dinner & breakfast',
-        'Overnight accommodation',
-        'Hot tub access',
-        'Evening ambiance setup',
-        'Free Wi-Fi'
-      ],
-      image: '/images/more/mountain-breeze-galle-romantic-evening-candlelit-dinner.jpg'
-    },
-    {
-      id: 'night-out-only',
-      name: 'Night Out Only',
-      subtitle: 'Simple Stay',
-      basePrice: 29,
-      basePriceLKR: 8500,
-      description: 'Comfortable overnight accommodation without meal packages.',
-      checkIn: '5:00 PM',
-      checkOut: '9:00 AM',
-      duration: '16 hours',
-      inclusions: [
-        'Overnight accommodation',
-        'Hot tub access',
-        'Kitchenette access',
-        'Free Wi-Fi',
-        'Basic amenities',
-        'Garden access'
-      ],
-      image: '/images/packages/mountain-breeze-galle-night-out-package-cabana-only.jpg'
-    },
-    {
-      id: 'day-out-meals',
-      name: 'Day Out with Meals',
-      subtitle: 'Perfect Day Trip',
-      basePrice: 39,
-      basePriceLKR: 11500,
-      description: 'Relaxing day retreat with lunch, dessert, and full facility access.',
-      checkIn: '10:00 AM',
-      checkOut: '4:00 PM',
-      duration: '6 hours',
-      inclusions: [
-        'Welcome drinks',
-        'Lunch & dessert',
-        'Hot tub access',
-        'Day use amenities',
-        'Free Wi-Fi',
-        'Garden relaxation'
-      ],
-      image: '/images/hero/mountain-breeze-galle-overview-landscape.jpg'
-    },
-    {
-      id: 'day-out-only',
-      name: 'Day Out Only',
-      subtitle: 'Facilities Access',
-      basePrice: 25,
-      basePriceLKR: 7500,
-      description: 'Day use of facilities without meal packages.',
-      checkIn: '10:00 AM',
-      checkOut: '4:00 PM',
-      duration: '6 hours',
-      inclusions: [
-        'Day use facilities',
-        'Hot tub access',
-        'Free Wi-Fi',
-        'Garden access',
-        'Basic amenities',
-        'Relaxation areas'
-      ],
-      image: '/images/gallery/mountain-breeze-galle-cozy-cabana-interior-guest-photo-bunny-bro.jpg'
-    }
-  ];
-
-  const calculatePrice = (basePrice, guests) => {
-    if (guests <= 2) return basePrice;
-    return basePrice + ((guests - 2) * 34); // $34 per extra guest (10000 LKR)
-  };
-
-  const calculatePriceLKR = (basePriceLKR, guests) => {
-    if (guests <= 2) return basePriceLKR;
-    return basePriceLKR + ((guests - 2) * 10000);
-  };
-
-  const formatPrice = (price) => {
-    return `$${price}`;
-  };
-
-  const formatPriceLKR = (price) => {
-    return new Intl.NumberFormat('en-LK', {
-      style: 'currency',
-      currency: 'LKR',
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0
-    }).format(price).replace('LKR', 'Rs.');
+  const bookingUrl = (pkg) => {
+    const params = new URLSearchParams({
+      package: pkg.id,
+      cabana: selectedCabana,
+      adults: String(selectedGuests)
+    });
+    return `/booking?${params.toString()}`;
   };
 
   return (
@@ -162,241 +34,213 @@ function Packages() {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.5 }}
     >
-      {/* Hero Section */}
-      <section className="relative py-20 bg-gradient-to-br from-emerald-canopy to-ocean-teal text-white">
-        <div className="absolute inset-0 opacity-20">
+      <SEOHead
+        title={seoConfig.title}
+        description={seoConfig.description}
+        keywords={seoConfig.keywords}
+        canonicalUrl={seoConfig.canonicalUrl}
+        ogImage={seoConfig.ogImage}
+      />
+
+      <section className="relative py-16 sm:py-20 bg-gradient-to-br from-emerald-canopy to-ocean-teal text-white">
+        <div className="absolute inset-0 opacity-20" aria-hidden="true">
           <img
-            src="https://lh3.googleusercontent.com/p/AF1QipNDok67CTjFiS3XK5O0wBdzZCOH6_X_ekx2222L=w1200"
-            alt="Dining at Mountain Breeze"
+            src="/images/hero/mountain-breeze-galle-cabanas-tropical-garden.webp"
+            alt=""
             className="w-full h-full object-cover"
           />
         </div>
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.h1
-            initial={{ y: 50, opacity: 0 }}
+            initial={{ y: 30, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.2, duration: 0.8 }}
-            className="text-5xl md:text-6xl font-playfair font-bold mb-6"
+            className="text-4xl sm:text-5xl md:text-6xl font-playfair font-bold mb-6"
           >
             Packages & Offers
           </motion.h1>
           <motion.p
-            initial={{ y: 50, opacity: 0 }}
+            initial={{ y: 30, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.4, duration: 0.8 }}
-            className="text-xl md:text-2xl mb-8 max-w-3xl mx-auto"
+            className="text-lg sm:text-xl md:text-2xl mb-4 max-w-3xl mx-auto"
           >
-            Choose from our carefully crafted experiences designed for every type of getaway—
-            from romantic escapes to peaceful day retreats.
+            Choose your cabana and group size. Every package shows one clear total.
           </motion.p>
+          <p className="text-sm text-white/80">Prices are in Sri Lankan rupees. USD values are estimates only.</p>
         </div>
       </section>
 
-      {/* Guest Calculator */}
-      <section className="py-12 bg-white">
+      <section aria-labelledby="package-options-heading" className="py-10 sm:py-12 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
-            initial={{ y: 50, opacity: 0 }}
+            initial={{ y: 30, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.6 }}
             viewport={{ once: true }}
-            className="bg-gradient-to-r from-ivory-mist to-white rounded-2xl p-8 shadow-lg"
+            className="bg-ivory-mist rounded-2xl p-5 sm:p-8 shadow-lg"
           >
-            <div className="text-center mb-8">
-              <h2 className="text-3xl font-playfair font-bold text-night-charcoal mb-4">
-                Calculate Your Package Price
+            <div className="text-center mb-7">
+              <h2 id="package-options-heading" className="text-2xl sm:text-3xl font-playfair font-bold text-night-charcoal mb-3">
+                Build your stay
               </h2>
-              <p className="text-gray-600">
-                Base price is for 2 persons. Each additional person: +Rs. 10,000 (Max 4 persons)
-              </p>
+              <p className="text-gray-600 max-w-2xl mx-auto">Your selection updates every package below. You can add children in the booking form.</p>
             </div>
-            
-            <div className="flex justify-center">
-              <div className="flex items-center space-x-4">
-                <SafeIcon icon={FiUsers} className="w-6 h-6 text-emerald-canopy" />
-                <span className="text-lg font-semibold text-night-charcoal">Number of Guests:</span>
-                <div className="flex space-x-2">
-                  {[2, 3, 4].map((num) => (
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10">
+              <fieldset className="min-w-0">
+                <legend className="text-sm font-semibold text-night-charcoal mb-3">1. Choose your cabana</legend>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {cabanas.map(cabana => (
                     <button
-                      key={num}
-                      onClick={() => setSelectedGuests(num)}
-                      className={`px-4 py-2 rounded-lg font-semibold transition-all duration-200 ${
-                        selectedGuests === num
-                          ? 'bg-emerald-canopy text-white'
-                          : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                      key={cabana.id}
+                      type="button"
+                      onClick={() => setSelectedCabana(cabana.id)}
+                      aria-pressed={selectedCabana === cabana.id}
+                      className={`min-h-12 rounded-xl border-2 px-4 py-3 text-left font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-canopy ${
+                        selectedCabana === cabana.id
+                          ? 'border-emerald-canopy bg-emerald-canopy text-white'
+                          : 'border-gray-200 bg-white text-night-charcoal hover:border-emerald-canopy'
                       }`}
                     >
-                      {num}
+                      <span className="flex items-center justify-between gap-3">
+                        {cabana.name}
+                        {selectedCabana === cabana.id && <SafeIcon icon={FiCheck} className="w-5 h-5 flex-shrink-0" aria-hidden="true" />}
+                      </span>
                     </button>
                   ))}
                 </div>
-              </div>
+              </fieldset>
+
+              <fieldset className="min-w-0">
+                <legend className="text-sm font-semibold text-night-charcoal mb-3">2. Choose the number of adults</legend>
+                <div className="grid grid-cols-3 gap-3" role="group" aria-label="Number of adults; adjust children later in the booking form">
+                  {[2, 3, 4].map(num => (
+                    <button
+                      key={num}
+                      type="button"
+                      onClick={() => setSelectedGuests(num)}
+                      aria-pressed={selectedGuests === num}
+                      className={`min-h-12 rounded-xl border-2 px-3 py-3 font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-canopy ${
+                        selectedGuests === num
+                          ? 'border-emerald-canopy bg-emerald-canopy text-white'
+                          : 'border-gray-200 bg-white text-night-charcoal hover:border-emerald-canopy'
+                      }`}
+                    >
+                      {num} adults
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
             </div>
+
           </motion.div>
         </div>
       </section>
 
-      {/* Packages Grid */}
-      <section className="py-20 bg-ivory-mist">
+      <section aria-label="Available packages" className="py-16 sm:py-20 bg-ivory-mist">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {packages.map((pkg, index) => (
-              <motion.div
-                key={pkg.id}
-                initial={{ y: 50, opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
-                transition={{ delay: index * 0.1, duration: 0.8 }}
-                viewport={{ once: true }}
-                className={`bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-300 ${
-                  pkg.popular ? 'ring-2 ring-ceylon-gold' : ''
-                }`}
-              >
-                {/* Image */}
-                <div className="relative h-48 overflow-hidden">
-                  <img
-                    src={pkg.image}
-                    alt={pkg.name}
-                    className="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
-                  />
-                  <div className="absolute top-4 left-4 flex space-x-2">
-                    <span className="bg-emerald-canopy text-white px-3 py-1 rounded-full text-sm font-semibold">
-                      {pkg.subtitle}
-                    </span>
-                    {pkg.popular && (
-                      <span className="bg-ceylon-gold text-white px-3 py-1 rounded-full text-sm font-semibold">
-                        Most Popular
-                      </span>
-                    )}
-                  </div>
-                </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8 items-start">
+            {packages.map((pkg, index) => {
+              const pricing = pkg.prices[selectedCabana];
+              const total = calculatePackagePrice(pkg, selectedCabana, selectedGuests);
+              const usdTotal = status === 'loading' || !exchangeRate ? null : formatUsdEstimate(total, exchangeRate.rate);
+              const extraGuests = Math.max(0, selectedGuests - 2);
+              const packageImage = getPackageImage(pkg, selectedCabana);
 
-                {/* Content */}
-                <div className="p-6">
-                  <h3 className="text-2xl font-playfair font-bold text-night-charcoal mb-2">
-                    {pkg.name}
-                  </h3>
-                  
-                  {/* Price */}
-                  <div className="mb-4">
-                    <span className="text-3xl font-bold text-emerald-canopy">
-                      {formatPrice(calculatePrice(pkg.basePrice, selectedGuests))}
-                    </span>
-                    <span className="text-sm text-gray-500 ml-2">
-                      ({formatPriceLKR(calculatePriceLKR(pkg.basePriceLKR, selectedGuests))})
-                    </span>
-                    <div className="text-gray-500 text-sm">for {selectedGuests} guests</div>
+              return (
+                <motion.article
+                  key={pkg.id}
+                  initial={{ y: 30, opacity: 0 }}
+                  whileInView={{ y: 0, opacity: 1 }}
+                  transition={{ delay: Math.min(index * 0.06, 0.3), duration: 0.6 }}
+                  viewport={{ once: true }}
+                  className="flex flex-col bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300"
+                >
+                  <div className="h-52 sm:h-56 overflow-hidden bg-ivory-mist">
+                    <img
+                      key={packageImage.src}
+                      src={packageImage.src}
+                      alt={packageImage.alt}
+                      width="800"
+                      height="500"
+                      className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-500 motion-reduce:transition-none motion-reduce:hover:scale-100"
+                    />
                   </div>
 
-                  <p className="text-gray-600 mb-4">{pkg.description}</p>
+                  <div className="flex flex-col flex-1 p-5 sm:p-6">
+                    <h2 className="text-2xl font-playfair font-bold text-night-charcoal mb-2">{pkg.name}</h2>
+                    <p className="text-gray-600 mb-5">{pkg.description}</p>
 
-                  {/* Timing */}
-                  <div className="mb-4 space-y-2">
-                    <div className="flex items-center text-sm text-gray-600">
-                      <SafeIcon icon={FiClock} className="w-4 h-4 text-emerald-canopy mr-2" />
-                      Check-in: {pkg.checkIn}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-5 text-sm text-gray-600">
+                      <p className="flex items-start gap-2">
+                        <SafeIcon icon={FiClock} className="w-4 h-4 mt-0.5 text-emerald-canopy flex-shrink-0" aria-hidden="true" />
+                        <span><span className="font-medium text-night-charcoal">Check-in</span><br />{pkg.checkIn}</span>
+                      </p>
+                      <p className="flex items-start gap-2">
+                        <SafeIcon icon={FiClock} className="w-4 h-4 mt-0.5 text-emerald-canopy flex-shrink-0" aria-hidden="true" />
+                        <span><span className="font-medium text-night-charcoal">Check-out</span><br />{pkg.checkOut}</span>
+                      </p>
                     </div>
-                    <div className="flex items-center text-sm text-gray-600">
-                      <SafeIcon icon={FiClock} className="w-4 h-4 text-emerald-canopy mr-2" />
-                      Check-out: {pkg.checkOut}
-                    </div>
-                  </div>
 
-                  {/* Inclusions */}
-                  <div className="mb-6">
-                    <h4 className="font-semibold text-night-charcoal mb-2">Includes:</h4>
-                    <ul className="space-y-1">
-                      {pkg.inclusions.slice(0, 4).map((inclusion, i) => (
-                        <li key={i} className="flex items-center text-sm text-gray-600">
-                          <SafeIcon icon={FiStar} className="w-3 h-3 text-ceylon-gold mr-2 flex-shrink-0" />
-                          {inclusion}
-                        </li>
-                      ))}
-                      {pkg.inclusions.length > 4 && (
-                        <li className="text-sm text-gray-500 italic">
-                          +{pkg.inclusions.length - 4} more inclusions
-                        </li>
+                    <div className="rounded-xl bg-ivory-mist border border-gray-100 p-5 mb-5">
+                      <p className="text-sm text-gray-600 mb-1">{currentCabana.name} · {selectedGuests} adults</p>
+                      <p className="text-3xl font-bold text-night-charcoal break-words">{formatPrice(total)}</p>
+                      {usdTotal && (
+                        <p className="text-lg text-gray-600 mt-1 break-words">({usdTotal})</p>
                       )}
-                    </ul>
-                  </div>
+                      <div className="mt-4 pt-3 border-t border-gray-200 text-sm text-gray-600 space-y-1">
+                        <p>2 guests: {formatPrice(pricing.twoGuests)}{usdTotal ? ` (${formatUsdEstimate(pricing.twoGuests, exchangeRate.rate)})` : ''}</p>
+                        <p>Each extra person: +{formatPrice(pricing.extraPerson)}{usdTotal ? ` (${formatUsdEstimate(pricing.extraPerson, exchangeRate.rate)})` : ''}</p>
+                        {extraGuests > 0 && <p className="text-emerald-canopy font-medium">{extraGuests} additional {extraGuests === 1 ? 'adult' : 'adults'} included in total</p>}
+                      </div>
+                    </div>
 
-                  {/* Book Button */}
-                  <a
-                    href={`https://wa.me/94775145131?text=Hello! I'd like to book the ${pkg.name} package for ${selectedGuests} guests at The Mountain Breeze Galle Cabanas. Price: ${formatPrice(calculatePrice(pkg.basePrice, selectedGuests))}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block w-full text-center px-6 py-3 bg-gradient-to-r from-emerald-canopy to-ocean-teal text-white font-semibold rounded-lg hover:shadow-lg transform hover:scale-105 transition-all duration-200"
-                  >
-                    Book on WhatsApp
-                  </a>
-                </div>
-              </motion.div>
-            ))}
+                    <details className="mb-5 group">
+                      <summary className="min-h-11 flex items-center justify-between gap-3 cursor-pointer font-semibold text-night-charcoal list-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-canopy">
+                        View package inclusions
+                        <span aria-hidden="true" className="text-emerald-canopy transition-transform group-open:rotate-45 text-xl leading-none">+</span>
+                      </summary>
+                      <ul className="mt-3 space-y-2">
+                        {pkg.inclusions.map(inclusion => (
+                          <li key={inclusion} className="flex items-start gap-2 text-sm text-gray-600">
+                            <SafeIcon icon={FiCheck} className="w-4 h-4 mt-0.5 text-emerald-canopy flex-shrink-0" aria-hidden="true" />
+                            {inclusion}
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+
+                    <div className="mt-auto space-y-3">
+                      <button
+                        type="button"
+                        onClick={() => navigate(bookingUrl(pkg))}
+                        className="w-full min-h-12 inline-flex items-center justify-center gap-2 px-5 py-3 bg-emerald-canopy text-white font-semibold rounded-lg hover:bg-[#0d6f4b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-canopy transition-colors"
+                        aria-label={`Check availability for ${pkg.name} in ${currentCabana.name} for ${selectedGuests} adults`}
+                      >
+                        Check availability for {selectedGuests} adults
+                        <SafeIcon icon={FiArrowRight} className="w-5 h-5" aria-hidden="true" />
+                      </button>
+                    </div>
+                  </div>
+                </motion.article>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Pricing Policy */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ y: 50, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="bg-gradient-to-br from-ivory-mist to-white rounded-2xl p-8 shadow-lg"
-          >
-            <h2 className="text-3xl font-playfair font-bold text-night-charcoal mb-6 text-center">
-              Pricing Policy
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div>
-                <h3 className="text-xl font-semibold text-emerald-canopy mb-4">Guest Capacity</h3>
-                <ul className="space-y-2 text-gray-600">
-                  <li>• Base price includes 2 persons</li>
-                  <li>• Each additional person: +Rs. 10,000</li>
-                  <li>• Maximum occupancy: 4 persons per cabana</li>
-                  <li>• Children under 5: Free (with parents)</li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="text-xl font-semibold text-emerald-canopy mb-4">Contact & Booking</h3>
-                <ul className="space-y-2 text-gray-600">
-                  <li>• Email: contact@mountainbreezegalle.com</li>
-                  <li>• WhatsApp: +94 77 514 5131</li>
-                  <li>• Instant confirmation available</li>
-                  <li>• Flexible payment options</li>
-                </ul>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-r from-emerald-canopy to-ocean-teal text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div
-            initial={{ y: 50, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6">
-              Need Help Choosing?
-            </h2>
-            <p className="text-xl mb-8 max-w-3xl mx-auto">
-              Our team is here to help you select the perfect package for your getaway. 
-              Contact us for personalized recommendations and special arrangements.
-            </p>
-            <a
-              href="https://wa.me/94775145131?text=Hello! I need help choosing the right package for my stay at The Mountain Breeze Galle Cabanas. Can you provide some recommendations?"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center px-8 py-4 bg-white text-emerald-canopy font-semibold rounded-lg hover:shadow-lg transform hover:scale-105 transition-all duration-200"
-            >
-              Get Personalized Recommendations
-            </a>
-          </motion.div>
+      <section className="py-16 bg-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-ivory-mist rounded-2xl p-6 sm:p-8">
+            <h2 className="text-2xl sm:text-3xl font-playfair font-bold text-night-charcoal mb-5">Good to know</h2>
+            <ul className="space-y-3 text-gray-600">
+              <li className="flex items-start gap-3"><SafeIcon icon={FiUsers} className="w-5 h-5 mt-0.5 text-emerald-canopy flex-shrink-0" aria-hidden="true" />Listed rates include two chargeable guests. Additional-person charges vary by package and cabana.</li>
+              <li className="flex items-start gap-3"><SafeIcon icon={FiCheck} className="w-5 h-5 mt-0.5 text-emerald-canopy flex-shrink-0" aria-hidden="true" />Maximum occupancy is four people per cabana. Children under five stay free when sharing a bed, subject to confirmation.</li>
+              <li className="flex items-start gap-3"><SafeIcon icon={FiInfo} className="w-5 h-5 mt-0.5 text-emerald-canopy flex-shrink-0" aria-hidden="true" />USD amounts are approximate conversions for comparison. Availability, the final price, and payment are confirmed in LKR.</li>
+            </ul>
+            <p className="mt-6 text-sm text-gray-600 break-words">Questions? Email <a className="text-emerald-canopy underline" href="mailto:contact@mountainbreezegalle.com">contact@mountainbreezegalle.com</a>, call <a className="text-emerald-canopy underline" href="tel:+94775145131">+94 77 514 5131</a>, or <a className="text-emerald-canopy underline" href="https://wa.me/94775145131?text=Hello!%20I%20have%20a%20question%20about%20the%20packages%20at%20The%20Mountain%20Breeze%20Galle%20Cabanas." target="_blank" rel="noopener noreferrer">ask on WhatsApp</a>.</p>
+          </div>
         </div>
       </section>
     </motion.div>
