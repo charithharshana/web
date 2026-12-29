@@ -20,7 +20,9 @@ function LuxuryCabana() {
     { icon: FiTv, title: 'Smart Android TV', description: 'Entertainment and connectivity' },
     { icon: FiUsers, title: 'Accommodates 4 Guests', description: 'Perfect for families or groups' },
     { icon: FiCoffee, title: 'Complimentary Essentials', description: 'Water, toiletries, coffee & tea ingredients' },
-    { icon: FiClock, title: 'Laundry Facilities', description: 'Washing machine and laundry detergent provided' }
+    { icon: FiClock, title: 'Laundry Facilities', description: 'Washing machine and laundry detergent provided' },
+    { icon: FiMapPin, title: 'Stunning Mountain View', description: 'Breathtaking natural scenery from your cabana' },
+    { icon: FaPaw, title: 'Pet-Friendly Stay', description: 'Pets are welcome at no extra charge' }
   ];
 
   const inclusions = [
@@ -152,15 +154,15 @@ function LuxuryCabana() {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch">
             {amenities.map((amenity, index) => (
               <motion.div
                 key={amenity.title}
                 initial={{ y: 50, opacity: 0 }}
                 whileInView={{ y: 0, opacity: 1 }}
-                transition={{ delay: index * 0.1, duration: 0.8 }}
+                transition={{ delay: Math.min(index * 0.08, 0.4), duration: 0.6 }}
                 viewport={{ once: true }}
-                className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow duration-300"
+                className="h-full bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow duration-300"
               >
                 <div className="w-16 h-16 bg-gradient-to-r from-emerald-canopy to-ocean-teal rounded-full flex items-center justify-center mx-auto mb-4">
                   <SafeIcon icon={amenity.icon} className="w-8 h-8 text-white" />

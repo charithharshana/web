@@ -140,7 +140,7 @@ function Packages() {
 
       <section aria-label="Available packages" className="py-16 sm:py-20 bg-ivory-mist">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8 items-start">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8 items-stretch">
             {packages.map((pkg, index) => {
               const pricing = pkg.prices[selectedCabana];
               const total = calculatePackagePrice(pkg, selectedCabana, selectedGuests);
@@ -155,9 +155,9 @@ function Packages() {
                   whileInView={{ y: 0, opacity: 1 }}
                   transition={{ delay: Math.min(index * 0.06, 0.3), duration: 0.6 }}
                   viewport={{ once: true }}
-                  className="flex flex-col bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300"
+                  className="h-full min-w-0 flex flex-col bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300"
                 >
-                  <div className="h-52 sm:h-56 overflow-hidden bg-ivory-mist">
+                  <div className="h-52 sm:h-56 flex-shrink-0 overflow-hidden bg-ivory-mist">
                     <img
                       key={packageImage.src}
                       src={packageImage.src}
@@ -169,10 +169,10 @@ function Packages() {
                   </div>
 
                   <div className="flex flex-col flex-1 p-5 sm:p-6">
-                    <h2 className="text-2xl font-playfair font-bold text-night-charcoal mb-2">{pkg.name}</h2>
-                    <p className="text-gray-600 mb-5">{pkg.description}</p>
+                    <h2 className="md:min-h-8 xl:min-h-16 flex items-start text-2xl leading-8 font-playfair font-bold text-night-charcoal mb-2">{pkg.name}</h2>
+                    <p className="md:min-h-12 xl:min-h-12 text-sm leading-6 text-gray-600 mb-5">{pkg.description}</p>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-5 text-sm text-gray-600">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 md:min-h-12 mb-5 text-sm text-gray-600">
                       <p className="flex items-start gap-2">
                         <SafeIcon icon={FiClock} className="w-4 h-4 mt-0.5 text-emerald-canopy flex-shrink-0" aria-hidden="true" />
                         <span><span className="font-medium text-night-charcoal">Check-in</span><br />{pkg.checkIn}</span>
@@ -183,7 +183,7 @@ function Packages() {
                       </p>
                     </div>
 
-                    <div className="rounded-xl bg-ivory-mist border border-gray-100 p-5 mb-5">
+                    <div className="rounded-xl bg-ivory-mist border border-gray-100 p-5 mb-5 md:min-h-56">
                       <p className="text-sm text-gray-600 mb-1">{currentCabana.name} · {selectedGuests} adults</p>
                       <p className="text-3xl font-bold text-night-charcoal break-words">{formatPrice(total)}</p>
                       {usdTotal && (
@@ -196,7 +196,7 @@ function Packages() {
                       </div>
                     </div>
 
-                    <details className="mb-5 group">
+                    <details className="mb-5 md:mt-auto group">
                       <summary className="min-h-11 flex items-center justify-between gap-3 cursor-pointer font-semibold text-night-charcoal list-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-canopy">
                         View package inclusions
                         <span aria-hidden="true" className="text-emerald-canopy transition-transform group-open:rotate-45 text-xl leading-none">+</span>
